@@ -456,6 +456,9 @@ header .semester{display:flex;justify-content:center;align-items:center;gap:16px
 .temu button:nth-child(8):not(.h):not(.b),.temu button:nth-child(16):not(.h):not(.b){background:linear-gradient(165deg,#8a5a2e,#2b1f26)}
 .temu button:nth-child(8),.temu button:nth-child(16){border-color:#d29a4a}
 .temu button:nth-child(8) span,.temu button:nth-child(16) span{color:#ffd99a;font-weight:700}
+.akun{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:16px;font-size:.85rem}
+.akun button{padding:9px 18px;border:0;border-radius:99px;background:var(--btn);color:#101830;font-weight:700;cursor:pointer}
+.akun button:disabled{opacity:.5;cursor:default}.akun small{flex-basis:100%;color:var(--mut)}
 </style></head><body><header id="h"><div class="teks"><h1 lang="en">Business Administration<br><span>Course Materials</span></h1><div class="semester"><span lang="en">Fourth Semester</span><a href="#absen">Absensi</a></div><p lang="en">A collection of fourth-semester lecture and exam materials.</p></div></header><main id="m"></main>
 <script>
 // Isi mata kuliah: [nama, penjelasan, link folder Google Drive]
@@ -600,10 +603,68 @@ function gravitasi(o){
 }
 let ABSEN={},absenMk=0;
 try{ABSEN=JSON.parse(localStorage.getItem("absen-smt4"))||{}}catch(e){}
+const FB={apiKey:"AIzaSyArqwfAf7f_dGYL-cCLPeX2oSf1rLOJmSA",authDomain:"chapter-4-niaga.firebaseapp.com",projectId:"chapter-4-niaga",storageBucket:"chapter-4-niaga.firebasestorage.app",messagingSenderId:"331859049152",appId:"1:331859049152:web:b65b561f4061ca0029cb25"};
+const awan={siap:false,user:null,muat:false,pesan:"Menyiapkan login…",tunda:0};
+let gambarAbsen=()=>{};
+const KUNCI="absen-smt4",PEMILIK="absen-pemilik";
+const lokal={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},hapus(k){try{localStorage.removeItem(k)}catch(e){}}};
+const segarkan=()=>{if(document.querySelector(".absen"))gambarAbsen()};
+function akun(){
+ const el=document.querySelector(".akun");if(!el)return;
+ el.querySelector("span").textContent=awan.pesan;
+ const b=el.querySelector("button");b.textContent=awan.user?"Keluar":"Masuk dengan Google";b.disabled=!awan.siap;
+}
+const jelas=e=>({"auth/unauthorized-domain":"Domain web ini belum ditambahkan di Authorized domains.","auth/operation-not-allowed":"Login Google belum diaktifkan di Firebase.","auth/popup-blocked":"Pop-up diblokir. Izinkan pop-up lalu coba lagi.","permission-denied":"Akses ditolak. Cek Rules di Firestore."}[e.code]||"Gagal terhubung ("+(e.code||"tidak diketahui")+").");
+(async()=>{
+ try{
+  const u="https://www.gstatic.com/firebasejs/12.19.0/firebase-";
+  const [A,T,F]=await Promise.all(["app","auth","firestore"].map(x=>import(u+x+".js")));
+  const app=A.initializeApp(FB),auth=T.getAuth(app),db=F.getFirestore(app);
+  let lepas=null,ref=null;
+  awan.masuk=()=>T.signInWithPopup(auth,new T.GoogleAuthProvider()).catch(e=>{if(e.code!=="auth/popup-closed-by-user"){awan.pesan=jelas(e);akun()}});
+  awan.keluar=()=>{if(awan.tunda){awan.pesan="Masih menyimpan. Coba keluar lagi sebentar.";akun();return}T.signOut(auth)};
+  awan.kirim=()=>{
+   if(!awan.muat)return;
+   awan.tunda++;awan.pesan="Menyimpan…";akun();
+   F.setDoc(ref,{json:JSON.stringify(ABSEN)}).then(()=>{if(!--awan.tunda){awan.pesan="Tersimpan di "+awan.user.email;akun()}}).catch(e=>{awan.tunda--;awan.pesan=jelas(e);akun()});
+  };
+  T.onAuthStateChanged(auth,user=>{
+   if(lepas)lepas();lepas=null;
+   const keluar=awan.user&&!user;
+   awan.user=user;awan.muat=false;awan.siap=true;awan.tunda=0;
+   if(!user){
+    if(keluar){ABSEN={};lokal.hapus(KUNCI);lokal.hapus(PEMILIK)}
+    awan.pesan="Belum masuk: data hanya ada di perangkat ini.";segarkan();akun();return;
+   }
+   const pemilik=lokal.get(PEMILIK);
+   if(pemilik&&pemilik!==user.uid){ABSEN={};lokal.hapus(KUNCI)}
+   awan.pesan="Memuat data…";ref=F.doc(db,"users",user.uid,"data","absen");segarkan();akun();
+   lepas=F.onSnapshot(ref,{includeMetadataChanges:true},snap=>{
+    if(snap.metadata.hasPendingWrites)return;
+    if(snap.metadata.fromCache&&!awan.muat)return;
+    const awal=!awan.muat,lama=JSON.stringify(ABSEN);
+    let data=snap.exists()?JSON.parse(snap.data().json):null,unggah=false;
+    if(awal&&!lokal.get(PEMILIK)){
+     const gabung={...data};
+     for(const k in ABSEN){if(!gabung[k]){gabung[k]=ABSEN[k];unggah=true}}
+     data=gabung;
+    }
+    ABSEN=data||{};awan.muat=true;
+    lokal.set(KUNCI,JSON.stringify(ABSEN));lokal.set(PEMILIK,user.uid);
+    if(!awan.tunda){awan.pesan="Tersimpan di "+user.email;akun()}
+    if(unggah)awan.kirim();
+    if(JSON.stringify(ABSEN)!==lama)segarkan();
+   },e=>{awan.pesan=jelas(e);akun()});
+  });
+ }catch(e){awan.pesan="Login tidak tersedia. Cek koneksi internet.";akun()}
+})();
 function absen(s){
+ gambarAbsen=()=>absen(s);
  const k=s[absenMk],d=ABSEN[k[0]]||(ABSEN[k[0]]={p:{},maks:""});
- const simpan=()=>{try{localStorage.setItem("absen-smt4",JSON.stringify(ABSEN))}catch(e){}};
+ const simpan=()=>{lokal.set(KUNCI,JSON.stringify(ABSEN));if(awan.user)awan.kirim()};
+ const tahan=()=>awan.user&&!awan.muat;
  m.innerHTML=`<div class="absen"><a class="back" href="#beranda">Kembali ke daftar mata kuliah</a><h2>Absensi</h2><p class="ket">Klik pertemuan untuk mengganti status: kosong, hadir, lalu bolos.</p>
+ <div class="akun"><button type="button"></button><span role="status"></span><small>Jika masuk, email dan data absensimu disimpan online dan bisa dilihat pengelola web.</small></div>
  <div class="pilih">${s.map((x,i)=>`<button type="button" aria-pressed="${i===absenMk}">${x[0]}</button>`).join("")}</div>
  <div class="ringkas"><div class="cincin"><b></b></div><div><small>Hadir</small><strong class="h"></strong></div><div><small>Bolos</small><strong class="bl"></strong></div><label><small>Maksimal jatah bolos</small><input type="number" min="0" max="16" inputmode="numeric" placeholder="Isi" value="${d.maks}"></label></div>
  <p class="status" role="status"></p><div class="temu">${Array.from({length:16},(_,i)=>`<button type="button" data-n="${i+1}"><span>${i===7?"UTS":i===15?"UAS":"Pertemuan"}</span><b>${i+1}</b><em></em></button>`).join("")}</div><h3>Rekap semua mata kuliah</h3><div class="rekap"><table><thead><tr><th>Mata kuliah</th><th>Hadir</th><th>Bolos</th><th>Sisa jatah</th><th>%</th></tr></thead><tbody></tbody></table></div></div>`;
@@ -618,7 +679,8 @@ function absen(s){
   st.classList.toggle("awas",sisa!==null&&sisa<=0);
   q(".rekap tbody").innerHTML=s.map(x=>{const a=ABSEN[x[0]]||{p:{},maks:""},w=Object.values(a.p),h=w.filter(y=>y==="h").length,b=w.length-h;return `<tr><th scope="row">${x[0]}</th><td>${h}</td><td>${b}</td><td>${a.maks===""?"–":a.maks-b}</td><td>${w.length?Math.round(h/w.length*100)+"%":"–"}</td></tr>`}).join("");
  };
- sel.forEach(e=>e.onclick=()=>{const n=e.dataset.n,x=d.p[n];if(!x)d.p[n]="h";else if(x==="h")d.p[n]="b";else delete d.p[n];simpan();hitung()});
+ sel.forEach(e=>e.onclick=()=>{if(tahan())return;const n=e.dataset.n,x=d.p[n];if(!x)d.p[n]="h";else if(x==="h")d.p[n]="b";else delete d.p[n];simpan();hitung()});
+ q("input").disabled=!!tahan();q(".akun button").onclick=()=>awan.user?awan.keluar():awan.masuk();akun();
  q("input").oninput=e=>{const v=e.target.value;d.maks=v===""?"":Math.max(0,Math.min(16,Math.floor(v)));simpan();hitung()};
  m.querySelectorAll(".pilih button").forEach((e,i)=>e.onclick=()=>{absenMk=i;absen(s)});
  hitung();
