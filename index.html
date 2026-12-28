@@ -459,7 +459,86 @@ header .semester{display:flex;justify-content:center;align-items:center;gap:16px
 .akun{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:16px;font-size:.85rem}
 .akun button{padding:9px 18px;border:0;border-radius:99px;background:var(--btn);color:#101830;font-weight:700;cursor:pointer}
 .akun button:disabled{opacity:.5;cursor:default}.akun small{flex-basis:100%;color:var(--mut)}
-</style></head><body><header id="h"><div class="teks"><h1 lang="en">Business Administration<br><span>Course Materials</span></h1><div class="semester"><span lang="en">Fourth Semester</span><a href="#absen">Absensi</a></div><p lang="en">A collection of fourth-semester lecture and exam materials.</p></div></header><main id="m"></main>
+.isian{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.absen .isian select,.absen .isian input{padding:10px 12px;border-radius:10px;border:1px solid #ffffff1f;background:#151d36;color-scheme:dark;font-size:.9rem;max-width:100%}
+.absen .isian .judul{flex:1;min-width:200px}
+.isian button{padding:10px 22px;border:0;border-radius:99px;background:#2f6fe0;font-weight:700;cursor:pointer}
+.tugas{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.tugas li{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:14px;border:1px solid #ffffff14;background:linear-gradient(165deg,#18223f,#11182d)}
+.tugas li>div{flex:1;min-width:0;overflow-wrap:anywhere}.tugas small{display:block;color:var(--mut)}
+.tugas li.beres b{text-decoration:line-through;color:var(--mut)}
+.tugas button{padding:7px 14px;border-radius:99px;border:1px solid #ffffff26;background:#ffffff0d;cursor:pointer}
+.tugas .tanda[aria-pressed=true]{background:#2f6fe0;border-color:#2f6fe0}
+header .akun{justify-content:center;margin:20px auto 0;padding:0 16px}header .akun span{color:var(--mut)}
+#m#m .absen .simpanan{margin-top:8px;font-size:.8rem}
+header .akun small{text-align:center}header .akun small[hidden]{display:none}
+header{position:relative}
+header .atas{display:flex;justify-content:flex-end;align-items:center;gap:6px;padding:16px clamp(16px,3vw,40px) 0}
+.atas>a{padding:8px 14px;border-radius:99px;color:#fff;text-decoration:none;font-size:.88rem;font-weight:600}
+.atas>a:hover{background:#ffffff14}
+header .atas .akun{position:relative;display:block;margin:0 0 0 8px;padding:0;text-align:right}
+header .atas .akun button{padding:8px 22px;font-size:.85rem}
+header .atas .akun span,header .atas .akun small{position:absolute;right:0;top:calc(100% + 6px);white-space:nowrap;font-size:.72rem;color:var(--mut);text-align:right}
+header .atas .akun span:not(:empty)~small{display:none}
+header .teks{padding-top:28px}
+.pantau{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:8px 0 22px;padding:20px;border-radius:20px;border:1px solid #ffffff14;background:radial-gradient(420px 220px at 0 0,#2f6fe066,#0000),linear-gradient(165deg,#18223f,#11182d)}
+.pantau .cincin{margin-right:12px}
+.angka{flex:1;min-width:110px;padding:14px 18px;border-radius:14px;background:#ffffff0a}.angka strong{display:block;font-size:2rem;line-height:1.1}.angka small{color:var(--mut)}
+.angka.genting strong{color:#ffd99a}
+.isian{padding:14px;border-radius:16px;border:1px dashed #ffffff2e;background:#ffffff06;margin:0 0 20px}
+.tugas li{--c:#2f6fe0;border-left:5px solid var(--c);background:linear-gradient(100deg,color-mix(in srgb,var(--c) 28%,#131b31),#11182d 60%);transition:translate .2s}
+.tugas li.w1{--c:#168fa8}.tugas li.w2{--c:#6b55d9}.tugas li.w3{--c:#b85a3c}
+.tugas li:hover{translate:4px 0}
+.tugas .ikon{flex:none;width:44px;height:56px;display:grid;place-items:center;border-radius:3px 9px 9px 3px;background:linear-gradient(155deg,var(--c),#111a3d);box-shadow:3px 3px 0 -1px #dfe8fb}
+.tugas .ikon .ik{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tugas em{font-style:normal;font-size:.75rem;font-weight:700;padding:5px 12px;border-radius:99px;background:#ffffff14;white-space:nowrap}
+.tugas li.genting em{background:#d29a4a;color:#1b1206}
+.tugas li.beres{opacity:.65}
+.kosong{display:grid;justify-items:center;gap:6px;padding:40px 16px;text-align:center;color:var(--mut)}.kosong b{color:#fff;font-size:1.05rem}
+.kosong div{display:flex;align-items:flex-end;gap:6px;margin-bottom:10px}.kosong i{width:30px;height:62px;border-radius:3px 8px 8px 3px;background:linear-gradient(155deg,#2f6fe0,#111a3d)}
+.kosong i+i{height:78px;background:linear-gradient(155deg,#6b55d9,#111a3d)}.kosong i+i+i{height:54px;background:linear-gradient(155deg,#168fa8,#111a3d);rotate:12deg}
+@media(max-width:560px){.tugas li{flex-wrap:wrap}.tugas li>div{flex-basis:calc(100% - 60px)}.tugas em{margin-right:auto}}
+@media(prefers-reduced-motion:no-preference){@keyframes naik-tugas{from{opacity:0;transform:translateY(14px)}}.tugas li{animation:naik-tugas .4s calc(var(--i)*60ms) ease-out backwards}.kosong div{animation:apung-kalem 5s ease-in-out infinite}}
+.pilih{justify-content:center;gap:12px}
+#m#m .pilih button{--c:#2f6fe0;flex:0 1 calc(25% - 9px);display:flex;align-items:center;gap:14px;min-height:76px;padding:12px 16px;text-align:left;border-radius:16px;border:1px solid #ffffff14;background:linear-gradient(120deg,color-mix(in srgb,var(--c) 18%,#151d36),#11182d);color:#fff;font-weight:600;font-size:.85rem;line-height:1.35;transition:translate .2s,box-shadow .2s}
+#m#m .pilih button.w1{--c:#168fa8}#m#m .pilih button.w2{--c:#6b55d9}#m#m .pilih button.w3{--c:#b85a3c}
+#m#m .pilih button:hover{translate:0 -3px}
+#m#m .pilih button[aria-pressed=true]{border-color:var(--c);background:linear-gradient(120deg,var(--c),#1a2448);box-shadow:0 10px 28px color-mix(in srgb,var(--c) 45%,#0000)}
+.pilih i{flex:none;width:36px;height:46px;display:grid;place-items:center;border-radius:3px 8px 8px 3px;background:linear-gradient(155deg,var(--c),#111a3d);box-shadow:3px 3px 0 -1px #dfe8fb}
+.pilih i .ik{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:800px){#m#m .pilih button{flex-basis:calc(50% - 6px);gap:10px;padding:10px;font-size:.76rem}}
+#m .absen,#m .absen *,#m .absen *::before,#m .absen *::after{animation:none!important;transition:none!important}
+#m .absen *:hover{translate:none!important}
+/* Navbar kaca */
+header .atas{width:max-content;max-width:calc(100% - 24px);margin:14px clamp(12px,3vw,32px) 0 auto;padding:6px;gap:4px;border-radius:99px;border:1px solid #ffffff1f;background:linear-gradient(160deg,#ffffff17,#ffffff08);box-shadow:0 12px 32px #0006,inset 0 1px 0 #ffffff1f;backdrop-filter:blur(12px)}
+.atas>a{display:flex;align-items:center;gap:7px;color:#dbe4f7}
+.atas>a:hover{color:#fff;background:#ffffff17}
+.atas>a::before,header .atas .akun button::before{content:"";flex:none;width:16px;height:16px;background:currentColor;-webkit-mask:var(--ik) center/contain no-repeat;mask:var(--ik) center/contain no-repeat}
+.atas>a[href="#absen"]{--ik:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 5h14v15H5zM8 3v4M16 3v4M9 14l2 2 4-4'/%3E%3C/svg%3E")}
+.atas>a[href="#tugas"]{--ik:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01'/%3E%3C/svg%3E")}
+header .atas .akun{position:static;margin:0 0 0 4px}
+header .atas .akun button{--ik:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M4 21a8 8 0 0 1 16 0'/%3E%3C/svg%3E");display:flex;align-items:center;gap:7px;padding:9px 18px;background:linear-gradient(135deg,#6fe3f0,#4f8ef7);color:#08122b;box-shadow:0 6px 18px #4f8ef755}
+header .atas .akun button:disabled{opacity:.55;box-shadow:none}
+header .atas .akun span,header .atas .akun small{right:clamp(12px,3vw,32px);top:76px;max-width:calc(100% - 24px);padding:5px 12px;border-radius:99px;border:1px solid #ffffff14;background:#0b1020cc;white-space:normal}
+header .atas .akun span:empty{display:none}
+header .teks{padding-top:52px}
+header:not([hidden]){display:flow-root}
+/* Navbar model referensi */
+header .atas{width:auto;max-width:1140px;margin:0 auto;padding:30px 0 16px;gap:8px;justify-content:flex-end;border:0;border-bottom:1px solid #ffffff2e;border-radius:0;background:none;box-shadow:none;backdrop-filter:none;position:relative}
+@media(max-width:1180px){header .atas{margin:0 20px}}
+.merek{margin-right:auto;color:#fff;font:700 1.15rem "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:-.02em}.merek b{color:var(--a)}
+.atas>a{padding:9px 16px;border-radius:0;position:relative}
+.atas>a::before{display:none}
+.atas>a:hover{background:none}
+.atas>a::after{content:"";position:absolute;left:16px;right:16px;bottom:-17px;height:3px;background:var(--a);opacity:0;transition:opacity .2s}
+.atas>a:hover::after,.atas>a:focus-visible::after{opacity:1}
+header .atas .akun{margin-left:14px}
+header .atas .akun button{background:var(--btn);color:#101830;padding:9px 28px;box-shadow:0 8px 24px #8fc0ff33}
+header .atas .akun button::before{display:none}
+header .atas .akun span,header .atas .akun small{right:0;top:calc(100% + 10px)}
+header .teks{padding-top:56px}
+@media(max-width:560px){header .atas{margin:0 14px;padding-top:20px;flex-wrap:wrap}.merek{flex-basis:100%;margin-bottom:6px}.atas>a{padding:9px 10px}.atas>a::after{left:10px;right:10px}header .atas .akun{margin-left:auto}header .atas .akun button{padding:8px 18px}}
+</style></head><body><header id="h"><nav class="atas" aria-label="Menu"><a href="#absen">Absensi</a><a href="#tugas">Tugas</a><div class="akun"><button type="button" disabled>Masuk</button><span role="status"></span><small>Masuk agar absensi dan tugas tersimpan</small></div></nav><div class="teks"><h1 lang="en">Business Administration<br><span>Course Materials</span></h1><div class="semester"><span lang="en">Fourth Semester</span></div><p lang="en">A collection of fourth-semester lecture and exam materials.</p></div></header><main id="m"></main>
 <script>
 // Isi mata kuliah: [nama, penjelasan, link folder Google Drive]
 const SEM=[[["MPK Bahasa Inggris", "2 SKS", {}], ["MPK Agama", "2 SKS", {}], ["Dasar-Dasar Ilmu Administrasi", "3 SKS", {}], ["Kebijakan dan Tata Kelola", "3 SKS", {}], ["Dasar-Dasar Akuntansi 1", "3 SKS", {}], ["Pengantar Ilmu Administrasi Niaga", "3 SKS", {}], ["Ekonomi Mikro dan Makro", "3 SKS", {}]], [["MPK Terintegrasi", "6 SKS", {}], ["Etika Administrasi", "2 SKS", {}], ["Dasar-Dasar Akuntansi 2", "3 SKS", {}], ["Matematika Niaga Terapan", "3 SKS", {}], ["Pengantar Tata Kelola Perusahaan", "3 SKS", {}], ["Manajemen Pemasaran", "3 SKS", {}]], [["Teori Organisasi", "3 SKS", {}], ["Dasar-Dasar Manajemen Keuangan", "3 SKS", {}], ["Negara dan Pasar", "3 SKS", {}], ["Manajemen Sumber Daya Manusia", "3 SKS", {}], ["Riset Operasi", "3 SKS", {}], ["Pengantar Statistik Niaga", "3 SKS", {}], ["Strategi Operasi dan Supply Chain", "3 SKS", {}]], [["Pengantar Metode Penelitian Administrasi", "3 SKS", {}], ["Studi Kelayakan Usaha", "3 SKS", {}], ["Pengantar Inovasi", "3 SKS", {}], ["Kepemimpinan dan Transformasi Organisasi", "3 SKS", {}], ["Perilaku Organisasi", "3 SKS", {}], ["Sistem Informasi Manajemen", "3 SKS", {}], ["Pengantar Perpajakan", "3 SKS", {}]], [["Praktik Metode Penelitian Administrasi Niaga", "3 SKS", {}], ["Kreativitas Berpikir", "3 SKS", {}], ["Seminar Ilmu Administrasi Niaga", "3 SKS", {}], ["Negosiasi Stratejik", "3 SKS", {}], ["Aktivitas Intelejensia Organisasi", "3 SKS", {}], ["Mata Kuliah Pilihan", "6 SKS", {}]], [["Kewirausahaan", "3 SKS", {}], ["Strategi Bersaing Organisasi", "3 SKS", {}], ["Mata Kuliah Pilihan", "12 SKS", {}]]];
@@ -610,10 +689,13 @@ const KUNCI="absen-smt4",PEMILIK="absen-pemilik";
 const lokal={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},hapus(k){try{localStorage.removeItem(k)}catch(e){}}};
 const segarkan=()=>{if(document.querySelector(".absen"))gambarAbsen()};
 function akun(){
+ document.querySelectorAll(".simpanan").forEach(e=>e.textContent=awan.user?awan.pesan:"Anda belum masuk, sehingga data tidak tersimpan otomatis ke akun. Silakan masuk melalui halaman awal.");
  const el=document.querySelector(".akun");if(!el)return;
- el.querySelector("span").textContent=awan.pesan;
- const b=el.querySelector("button");b.textContent=awan.user?"Keluar":"Masuk dengan Google";b.disabled=!awan.siap;
+ el.querySelector("span").textContent=awan.pesan.startsWith("Data tersimpan sementara")?"":awan.pesan;
+ el.querySelector("small").hidden=!!awan.user;
+ const b=el.querySelector("button");b.textContent=awan.user?"Keluar":"Masuk";b.title=awan.user?"Keluar":"Masuk dengan Google";b.disabled=!awan.siap;
 }
+document.querySelector(".akun button").onclick=()=>awan.user?awan.keluar():awan.masuk();
 const jelas=e=>({"auth/unauthorized-domain":"Domain web ini belum ditambahkan di Authorized domains.","auth/operation-not-allowed":"Login Google belum diaktifkan di Firebase.","auth/popup-blocked":"Pop-up diblokir. Izinkan pop-up lalu coba lagi.","permission-denied":"Akses ditolak. Cek Rules di Firestore."}[e.code]||"Gagal terhubung ("+(e.code||"tidak diketahui")+").");
 (async()=>{
  try{
@@ -646,7 +728,7 @@ const jelas=e=>({"auth/unauthorized-domain":"Domain web ini belum ditambahkan di
     let data=snap.exists()?JSON.parse(snap.data().json):null,unggah=false;
     if(awal&&!lokal.get(PEMILIK)){
      const gabung={...data};
-     for(const k in ABSEN){if(!gabung[k]){gabung[k]=ABSEN[k];unggah=true}}
+     for(const k in ABSEN){if(!gabung[k]){gabung[k]=ABSEN[k];unggah=true}else if(k==="_tugas"){const baru=ABSEN[k].filter(x=>!gabung[k].some(y=>y.id===x.id));if(baru.length){gabung[k]=gabung[k].concat(baru);unggah=true}}}
      data=gabung;
     }
     ABSEN=data||{};awan.muat=true;
@@ -663,27 +745,62 @@ function absen(s){
  const k=s[absenMk],d=ABSEN[k[0]]||(ABSEN[k[0]]={p:{},maks:""});
  const simpan=()=>{lokal.set(KUNCI,JSON.stringify(ABSEN));if(awan.user)awan.kirim()};
  const tahan=()=>awan.user&&!awan.muat;
- m.innerHTML=`<div class="absen"><a class="back" href="#beranda">Kembali ke daftar mata kuliah</a><h2>Absensi</h2><p class="ket">Klik pertemuan untuk mengganti status: kosong, hadir, lalu bolos.</p>
- <div class="akun"><button type="button"></button><span role="status"></span><small>Masuk dengan akun Google agar data absensimu tersimpan dan bisa dibuka di perangkat lain.</small></div>
- <div class="pilih">${s.map((x,i)=>`<button type="button" aria-pressed="${i===absenMk}">${x[0]}</button>`).join("")}</div>
- <div class="ringkas"><div class="cincin"><b></b></div><div><small>Hadir</small><strong class="h"></strong></div><div><small>Bolos</small><strong class="bl"></strong></div><label><small>Maksimal jatah bolos</small><input type="number" min="0" max="16" inputmode="numeric" placeholder="Isi" value="${d.maks}"></label></div>
- <p class="status" role="status"></p><div class="temu">${Array.from({length:16},(_,i)=>`<button type="button" data-n="${i+1}"><span>${i===7?"UTS":i===15?"UAS":"Pertemuan"}</span><b>${i+1}</b><em></em></button>`).join("")}</div><h3>Rekap semua mata kuliah</h3><div class="rekap"><table><thead><tr><th>Mata kuliah</th><th>Hadir</th><th>Bolos</th><th>Sisa jatah</th><th>%</th></tr></thead><tbody></tbody></table></div></div>`;
+ m.innerHTML=`<div class="absen"><a class="back" href="#beranda">Kembali ke daftar mata kuliah</a><h2>Absensi</h2><p class="ket">Klik pertemuan untuk mengganti status: kosong, hadir, lalu tidak hadir.</p>
+ <p class="simpanan" role="status"></p>
+ <div class="pilih">${s.map((x,i)=>`<button type="button" class="w${i%4}" aria-pressed="${i===absenMk}"><i aria-hidden="true">${ik(x[0])}</i><span>${x[0]}</span></button>`).join("")}</div>
+ <div class="ringkas"><div class="cincin"><b></b></div><div><small>Hadir</small><strong class="h"></strong></div><div><small>Tidak hadir</small><strong class="bl"></strong></div><label><small>Batas maksimal ketidakhadiran</small><input type="number" min="0" max="16" inputmode="numeric" placeholder="Isi" value="${d.maks}"></label></div>
+ <p class="status" role="status"></p><div class="temu">${Array.from({length:16},(_,i)=>`<button type="button" data-n="${i+1}"><span>${i===7?"UTS":i===15?"UAS":"Pertemuan"}</span><b>${i+1}</b><em></em></button>`).join("")}</div><h3>Rekap semua mata kuliah</h3><div class="rekap"><table><thead><tr><th>Mata kuliah</th><th>Hadir</th><th>Tidak hadir</th><th>Sisa batas</th><th>%</th></tr></thead><tbody></tbody></table></div></div>`;
  const q=x=>m.querySelector(x),sel=[...m.querySelectorAll(".temu button")];
  const hitung=()=>{
   const v=Object.values(d.p),h=v.filter(x=>x==="h").length,b=v.length-h,pr=v.length?Math.round(h/v.length*100):0;
-  sel.forEach(e=>{const x=d.p[e.dataset.n]||"";e.className=x;e.querySelector("em").textContent=x==="h"?"Hadir":x==="b"?"Bolos":"Belum"});
+  sel.forEach(e=>{const x=d.p[e.dataset.n]||"";e.className=x;e.querySelector("em").textContent=x==="h"?"Hadir":x==="b"?"Tidak hadir":"Belum"});
   q(".cincin").style.setProperty("--pr",pr);q(".cincin b").textContent=v.length?pr+"%":"–";
   q(".h").textContent=h+"×";q(".bl").textContent=b+"×";
   const st=q(".status"),sisa=d.maks===""?null:d.maks-b;
-  st.textContent=sisa===null?"Isi jatah bolos sesuai aturan mata kuliah ini.":sisa>0?`Sisa jatah bolos: ${sisa} kali.`:sisa===0?"Jatah bolos sudah habis.":`Melebihi jatah bolos ${-sisa} kali.`;
+  st.textContent=sisa===null?"Isi batas ketidakhadiran sesuai ketentuan mata kuliah ini.":sisa>0?`Sisa batas ketidakhadiran: ${sisa} kali.`:sisa===0?"Batas ketidakhadiran sudah habis.":`Melebihi batas ketidakhadiran sebanyak ${-sisa} kali.`;
   st.classList.toggle("awas",sisa!==null&&sisa<=0);
   q(".rekap tbody").innerHTML=s.map(x=>{const a=ABSEN[x[0]]||{p:{},maks:""},w=Object.values(a.p),h=w.filter(y=>y==="h").length,b=w.length-h;return `<tr><th scope="row">${x[0]}</th><td>${h}</td><td>${b}</td><td>${a.maks===""?"–":a.maks-b}</td><td>${w.length?Math.round(h/w.length*100)+"%":"–"}</td></tr>`}).join("");
  };
  sel.forEach(e=>e.onclick=()=>{if(tahan())return;const n=e.dataset.n,x=d.p[n];if(!x)d.p[n]="h";else if(x==="h")d.p[n]="b";else delete d.p[n];simpan();hitung()});
- q("input").disabled=!!tahan();q(".akun button").onclick=()=>awan.user?awan.keluar():awan.masuk();akun();
+ q("input").disabled=!!tahan();akun();
  q("input").oninput=e=>{const v=e.target.value;d.maks=v===""?"":Math.max(0,Math.min(16,Math.floor(v)));simpan();hitung()};
  m.querySelectorAll(".pilih button").forEach((e,i)=>e.onclick=()=>{absenMk=i;absen(s)});
  hitung();
+}
+const BULAN=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+function tenggat(h,b){
+ if(!h||b==="")return"";
+ const kini=new Date();kini.setHours(0,0,0,0);
+ let d=new Date(kini.getFullYear(),+b,+h);
+ if((d-kini)/864e5<-180)d=new Date(kini.getFullYear()+1,+b,+h);else if((d-kini)/864e5>185)d=new Date(kini.getFullYear()-1,+b,+h);
+ if(d.getMonth()!==+b)return null;
+ return `${d.getFullYear()}-${String(+b+1).padStart(2,"0")}-${String(+h).padStart(2,"0")}`;
+}
+function tugas(s){
+ gambarAbsen=()=>tugas(s);
+ const daftar=ABSEN._tugas||(ABSEN._tugas=[]),tahan=()=>awan.user&&!awan.muat;
+ const simpan=()=>{lokal.set(KUNCI,JSON.stringify(ABSEN));if(awan.user)awan.kirim()};
+ const aman=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+ const hari=new Date();hari.setHours(0,0,0,0);
+ const sisa=t=>{if(!t)return"Tanpa tenggat";const n=Math.round((new Date(t+"T00:00")-hari)/864e5);return n<0?`Terlambat ${-n} hari`:n===0?"Hari ini":n===1?"Besok":`${n} hari lagi`};
+ const urut=[...daftar].sort((a,b)=>a.selesai-b.selesai||(a.tgl||"9999").localeCompare(b.tgl||"9999"));
+ const beres=daftar.filter(x=>x.selesai).length,pr=daftar.length?Math.round(beres/daftar.length*100):0,mepet=daftar.filter(x=>!x.selesai&&x.tgl&&(new Date(x.tgl+"T00:00")-hari)/864e5<=3).length;
+ m.innerHTML=`<div class="absen"><a class="back" href="#beranda">Kembali ke daftar mata kuliah</a><h2>Tugas</h2><p class="ket">Catat tugas Anda, lalu tandai jika sudah selesai.</p>
+ <p class="simpanan" role="status"></p>
+ <div class="isian"><select aria-label="Mata kuliah">${s.map(x=>`<option>${x[0]}</option>`).join("")}</select><input class="judul" aria-label="Nama tugas" placeholder="Nama tugas" maxlength="120"><select class="tg" aria-label="Tanggal tenggat"><option value="">Tanggal</option>${Array.from({length:31},(_,i)=>`<option>${i+1}</option>`).join("")}</select><select class="bl-t" aria-label="Bulan tenggat"><option value="">Bulan</option>${BULAN.map((x,i)=>`<option value="${i}">${x}</option>`).join("")}</select><button type="button">Tambah</button></div>
+ <div class="pantau"><div class="cincin" style="--pr:${pr}"><b>${daftar.length?pr+"%":"–"}</b></div><div class="angka"><strong>${daftar.length-beres}</strong><small>Belum selesai</small></div><div class="angka genting"><strong>${mepet}</strong><small>Tenggat dekat</small></div><div class="angka"><strong>${beres}</strong><small>Sudah selesai</small></div></div>
+ ${daftar.length?"":`<div class="kosong"><div aria-hidden="true"><i></i><i></i><i></i></div><b>Belum ada tugas</b><span>Tambahkan tugas pertama melalui kolom di atas.</span></div>`}
+ <ul class="tugas">${urut.map((x,n)=>{const j=Math.max(0,s.findIndex(y=>y[0]===x.mk)),h=x.tgl?Math.round((new Date(x.tgl+"T00:00")-hari)/864e5):99;return `<li data-id="${aman(x.id)}" class="w${j%4}${x.selesai?" beres":h<=3?" genting":""}" style="--i:${n}"><i class="ikon">${ik(s[j][0])}</i><div><b>${aman(x.judul)}</b><small>${aman(x.mk)}${x.tgl?` · ${+x.tgl.slice(8)} ${BULAN[+x.tgl.slice(5,7)-1]}`:""}</small></div><em>${x.selesai?"Selesai":sisa(x.tgl)}</em><button type="button" class="tanda" aria-pressed="${!!x.selesai}">${x.selesai?"Sudah":"Belum"}</button><button type="button" class="buang" aria-label="Hapus tugas">×</button></li>`}).join("")}</ul></div>`;
+ const q=x=>m.querySelector(x),judul=q(".judul"),tambah=q(".isian button");
+ akun();
+ tambah.disabled=!!tahan();
+ tambah.onclick=()=>{const t=judul.value.trim();if(!t){judul.focus();return}const h=q(".tg").value,b=q(".bl-t").value,tgl=tenggat(h,b);if((h===""!==(b===""))||tgl===null){q(".tg").setCustomValidity("Lengkapi tanggal dan bulan yang benar");q(".tg").reportValidity();q(".tg").onchange=q(".bl-t").onchange=()=>q(".tg").setCustomValidity("");return}daftar.push({id:Date.now().toString(36),mk:q("select").value,judul:t,tgl,selesai:false});simpan();tugas(s)};
+ judul.onkeydown=e=>{if(e.key==="Enter"&&!tambah.disabled)tambah.click()};
+ m.querySelectorAll(".tugas li").forEach(li=>{
+  const i=daftar.findIndex(x=>x.id===li.dataset.id),h=li.querySelector(".buang");
+  li.querySelector(".tanda").onclick=()=>{if(tahan())return;daftar[i].selesai=!daftar[i].selesai;simpan();tugas(s)};
+  h.onclick=()=>{if(tahan())return;if(h.textContent==="×"){h.textContent="Hapus?";return}daftar.splice(i,1);simpan();tugas(s)};
+ });
 }
 function tampil(){
  const [base,id]=location.hash.split("-m-");
@@ -697,8 +814,9 @@ function tampil(){
  <div class="sampulk"><div class="mini" aria-hidden="true">${ik(k[0])}</div><div><h2>${k[0]}</h2><p>${k[1]}</p></div></div>${info(k)}
  <div class="paruh">${[["Sebelum UTS",1,7,"uts","Pertemuan 8: UTS"],["Setelah UTS",9,15,"uas","Pertemuan 16: UAS"]].map(([j,x,y,id,n])=>`<section><h3>${j}</h3><div class="modul"><div class="grid">${sap(x,y,k)}</div>${baris(k,id,n)}</div></section>`).join("")}</div></div>`;
  else if(base==="#absen")absen(s);
+ else if(base==="#tugas")tugas(s);
  else orbit(s);
- document.getElementById("h").hidden=!!k||base==="#absen";
+ document.getElementById("h").hidden=!!k||base==="#absen"||base==="#tugas";
  scrollTo(0,0);
 }
 addEventListener("hashchange",tampil);tampil();
