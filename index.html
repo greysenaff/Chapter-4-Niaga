@@ -634,7 +634,7 @@ const jelas=e=>({"auth/unauthorized-domain":"Domain web ini belum ditambahkan di
    awan.user=user;awan.muat=false;awan.siap=true;awan.tunda=0;
    if(!user){
     if(keluar){ABSEN={};lokal.hapus(KUNCI);lokal.hapus(PEMILIK)}
-    awan.pesan="Belum masuk: data hanya ada di perangkat ini.";segarkan();akun();return;
+    awan.pesan="Data tersimpan sementara di perangkat ini.";segarkan();akun();return;
    }
    const pemilik=lokal.get(PEMILIK);
    if(pemilik&&pemilik!==user.uid){ABSEN={};lokal.hapus(KUNCI)}
@@ -664,7 +664,7 @@ function absen(s){
  const simpan=()=>{lokal.set(KUNCI,JSON.stringify(ABSEN));if(awan.user)awan.kirim()};
  const tahan=()=>awan.user&&!awan.muat;
  m.innerHTML=`<div class="absen"><a class="back" href="#beranda">Kembali ke daftar mata kuliah</a><h2>Absensi</h2><p class="ket">Klik pertemuan untuk mengganti status: kosong, hadir, lalu bolos.</p>
- <div class="akun"><button type="button"></button><span role="status"></span><small>Jika masuk, email dan data absensimu disimpan online dan bisa dilihat pengelola web.</small></div>
+ <div class="akun"><button type="button"></button><span role="status"></span><small>Masuk dengan akun Google agar data absensimu tersimpan dan bisa dibuka di perangkat lain.</small></div>
  <div class="pilih">${s.map((x,i)=>`<button type="button" aria-pressed="${i===absenMk}">${x[0]}</button>`).join("")}</div>
  <div class="ringkas"><div class="cincin"><b></b></div><div><small>Hadir</small><strong class="h"></strong></div><div><small>Bolos</small><strong class="bl"></strong></div><label><small>Maksimal jatah bolos</small><input type="number" min="0" max="16" inputmode="numeric" placeholder="Isi" value="${d.maks}"></label></div>
  <p class="status" role="status"></p><div class="temu">${Array.from({length:16},(_,i)=>`<button type="button" data-n="${i+1}"><span>${i===7?"UTS":i===15?"UAS":"Pertemuan"}</span><b>${i+1}</b><em></em></button>`).join("")}</div><h3>Rekap semua mata kuliah</h3><div class="rekap"><table><thead><tr><th>Mata kuliah</th><th>Hadir</th><th>Bolos</th><th>Sisa jatah</th><th>%</th></tr></thead><tbody></tbody></table></div></div>`;
