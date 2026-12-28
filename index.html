@@ -412,7 +412,51 @@ header[hidden]+main#m{max-width:none;width:100%;padding-left:clamp(16px,3vw,48px
 @keyframes apung-kalem{50%{translate:0 -6px}}
 @media(prefers-reduced-motion:no-preference){.panggung .bk:not([data-p=tengah]){animation-name:apung-kalem;animation-duration:7s}
 .orbit .rakan .bk{animation-name:muncul-buku,apung-kalem}.orbit .rakan .bk.sudah{animation-name:apung-kalem}.orbit .rakan .bk.fisika{animation:none}}
-</style></head><body><header id="h"><div class="teks"><h1 lang="en">Business Administration<br><span>Course Materials</span></h1><div class="semester" lang="en">Fourth Semester</div><p lang="en">A collection of fourth-semester lecture and exam materials.</p></div></header><main id="m"></main>
+header .semester{display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap}
+.semester a{padding:7px 18px;border-radius:99px;background:var(--btn);color:#101830;font-size:.85rem;text-decoration:none}
+.absen{--g:#17243f}
+#m#m .absen>.back{color:var(--mut);text-decoration:none;background:none;padding:0;font-size:.9rem}
+#m#m .absen>.back::before{content:"‹ "}
+#m#m .absen h2{margin:18px 0 4px;font:700 1.6rem "Plus Jakarta Sans",system-ui,sans-serif;color:#fff}
+#m#m .absen p{margin:0;color:var(--mut)}
+.pilih{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.absen button,.absen input{font-family:inherit;color:#fff}
+.pilih button{padding:8px 14px;border-radius:99px;border:1px solid #ffffff26;background:#ffffff0d;cursor:pointer;font-size:.8rem}
+.pilih button[aria-pressed=true]{background:var(--btn);color:#101830;font-weight:700}
+.ringkas{display:grid;grid-template-columns:auto repeat(auto-fit,minmax(130px,1fr));align-items:center;gap:20px;padding:22px;border-radius:16px;border:1px solid #ffffff14;background:linear-gradient(120deg,#22376b,#11182d)}
+.ringkas small{display:block;color:var(--mut)}.ringkas strong{font-size:1.6rem}
+.ringkas input{width:90px;margin-top:4px;padding:8px 12px;border-radius:10px;border:1px solid #ffffff33;background:#ffffff12;font-size:1.1rem}
+.cincin{width:104px;height:104px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(closest-side,#17244a 76%,#0000 78%),conic-gradient(var(--a) calc(var(--pr)*1%),#ffffff1f 0)}
+.cincin b{font-size:1.4rem}
+#m#m .absen .status{margin:14px 0}#m#m .absen .status.awas{color:#ff9d8a;font-weight:700}
+.temu{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+.temu button{display:grid;gap:2px;padding:14px 8px;border-radius:14px;border:1px solid #ffffff1a;background:linear-gradient(165deg,#18223f,#11182d);cursor:pointer;transition:translate .2s}
+.temu button:hover{translate:0 -3px}
+.temu span{font-size:.72rem;color:var(--mut)}.temu b{font-size:1.5rem}.temu em{font-style:normal;font-size:.75rem;color:var(--mut)}
+.temu .h{border-color:var(--a);background:linear-gradient(165deg,#17586a,#122240)}
+.temu .b{border-color:#ff9d8a;background:linear-gradient(165deg,#673340,#1d1830)}
+.temu .h em,.temu .b em{color:#fff}
+.absen button:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.ringkas{display:flex;flex-wrap:wrap;gap:24px 48px}.ringkas label{margin-left:auto}
+@media(min-width:900px){.temu{grid-template-columns:repeat(8,1fr)}}
+.ringkas{background:linear-gradient(165deg,#18223f,#11182d)}
+.cincin{background:radial-gradient(closest-side,#151e38 76%,#0000 78%),conic-gradient(var(--a) calc(var(--pr)*1%),#ffffff14 0)}
+.ringkas input{background:#0b1020;border-color:#ffffff1f}
+.pilih button{background:#151d36;border-color:#ffffff14}.pilih button[aria-pressed=true]{background:#2f6fe0;border-color:#2f6fe0;color:#fff}
+.temu button{border-color:#ffffff14}
+.temu .h{border-color:#4f8ef7;background:linear-gradient(165deg,#2a55b0,#172a5c)}
+.temu .b{border-color:#8b6fc4;background:linear-gradient(165deg,#4a3a78,#201c40)}
+#m#m .absen .status.awas{color:#c9b6ff}
+#m#m .absen h3{display:block;margin:32px 0 10px;font-size:1rem;color:#fff}#m#m .absen h3::before{display:none}
+.rekap{overflow-x:auto;border-radius:14px;border:1px solid #ffffff14;background:linear-gradient(165deg,#18223f,#11182d)}
+.rekap table{width:100%;border-collapse:collapse;font-size:.85rem}
+.rekap th,.rekap td{padding:11px 12px;text-align:center;border-top:1px solid #ffffff10}
+.rekap thead th{border:0;color:var(--mut);font-weight:500}
+.rekap th:first-child{text-align:left}.rekap tbody th{font-weight:600}
+.temu button:nth-child(8):not(.h):not(.b),.temu button:nth-child(16):not(.h):not(.b){background:linear-gradient(165deg,#8a5a2e,#2b1f26)}
+.temu button:nth-child(8),.temu button:nth-child(16){border-color:#d29a4a}
+.temu button:nth-child(8) span,.temu button:nth-child(16) span{color:#ffd99a;font-weight:700}
+</style></head><body><header id="h"><div class="teks"><h1 lang="en">Business Administration<br><span>Course Materials</span></h1><div class="semester"><span lang="en">Fourth Semester</span><a href="#absen">Absensi</a></div><p lang="en">A collection of fourth-semester lecture and exam materials.</p></div></header><main id="m"></main>
 <script>
 // Isi mata kuliah: [nama, penjelasan, link folder Google Drive]
 const SEM=[[["MPK Bahasa Inggris", "2 SKS", {}], ["MPK Agama", "2 SKS", {}], ["Dasar-Dasar Ilmu Administrasi", "3 SKS", {}], ["Kebijakan dan Tata Kelola", "3 SKS", {}], ["Dasar-Dasar Akuntansi 1", "3 SKS", {}], ["Pengantar Ilmu Administrasi Niaga", "3 SKS", {}], ["Ekonomi Mikro dan Makro", "3 SKS", {}]], [["MPK Terintegrasi", "6 SKS", {}], ["Etika Administrasi", "2 SKS", {}], ["Dasar-Dasar Akuntansi 2", "3 SKS", {}], ["Matematika Niaga Terapan", "3 SKS", {}], ["Pengantar Tata Kelola Perusahaan", "3 SKS", {}], ["Manajemen Pemasaran", "3 SKS", {}]], [["Teori Organisasi", "3 SKS", {}], ["Dasar-Dasar Manajemen Keuangan", "3 SKS", {}], ["Negara dan Pasar", "3 SKS", {}], ["Manajemen Sumber Daya Manusia", "3 SKS", {}], ["Riset Operasi", "3 SKS", {}], ["Pengantar Statistik Niaga", "3 SKS", {}], ["Strategi Operasi dan Supply Chain", "3 SKS", {}]], [["Pengantar Metode Penelitian Administrasi", "3 SKS", {}], ["Studi Kelayakan Usaha", "3 SKS", {}], ["Pengantar Inovasi", "3 SKS", {}], ["Kepemimpinan dan Transformasi Organisasi", "3 SKS", {}], ["Perilaku Organisasi", "3 SKS", {}], ["Sistem Informasi Manajemen", "3 SKS", {}], ["Pengantar Perpajakan", "3 SKS", {}]], [["Praktik Metode Penelitian Administrasi Niaga", "3 SKS", {}], ["Kreativitas Berpikir", "3 SKS", {}], ["Seminar Ilmu Administrasi Niaga", "3 SKS", {}], ["Negosiasi Stratejik", "3 SKS", {}], ["Aktivitas Intelejensia Organisasi", "3 SKS", {}], ["Mata Kuliah Pilihan", "6 SKS", {}]], [["Kewirausahaan", "3 SKS", {}], ["Strategi Bersaing Organisasi", "3 SKS", {}], ["Mata Kuliah Pilihan", "12 SKS", {}]]];
@@ -509,11 +553,11 @@ function gravitasi(o){
  function langkah(t){
   if(!rak.isConnected||!semua)return selesai();
   const nyata=Math.max(0,(t-lalu)/1000),dt=Math.min(nyata,.033);lalu=t;
-  const pulang=!pegang&&t-akhir>3500;
+  const pulang=!pegang&&t-akhir>2500;
   for(const b of B){
    if(b===pegang)continue;
    if(pulang){
-    const g=Math.min(1,(t-akhir-3500)/2500),k=3*g*g+.05,c=2*Math.sqrt(k),h=Math.min(nyata,.1)/4;
+    const g=Math.min(1,(t-akhir-2500)/1000),k=7*g*g+.6,c=2*Math.sqrt(k),h=Math.min(nyata,.1)/4;
     for(let n=0;n<4;n++){b.vx+=(-k*b.x-c*b.vx)*h;b.vy+=(-k*b.y-c*b.vy)*h;b.va+=(k*(b.a0-b.a)-c*b.va)*h;b.x+=b.vx*h;b.y+=b.vy*h;b.a+=b.va*h}
     continue}
    b.vy+=45*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;b.a+=b.va*dt;const r=Math.exp(-.9*dt);b.vx*=r;b.vy*=r;b.va*=r*r;
@@ -554,6 +598,31 @@ function gravitasi(o){
  });
  rak.addEventListener("click",v=>{if(geser&&v.detail){v.stopPropagation();v.preventDefault()}},true);
 }
+let ABSEN={},absenMk=0;
+try{ABSEN=JSON.parse(localStorage.getItem("absen-smt4"))||{}}catch(e){}
+function absen(s){
+ const k=s[absenMk],d=ABSEN[k[0]]||(ABSEN[k[0]]={p:{},maks:""});
+ const simpan=()=>{try{localStorage.setItem("absen-smt4",JSON.stringify(ABSEN))}catch(e){}};
+ m.innerHTML=`<div class="absen"><a class="back" href="#beranda">Kembali ke daftar mata kuliah</a><h2>Absensi</h2><p class="ket">Klik pertemuan untuk mengganti status: kosong, hadir, lalu bolos.</p>
+ <div class="pilih">${s.map((x,i)=>`<button type="button" aria-pressed="${i===absenMk}">${x[0]}</button>`).join("")}</div>
+ <div class="ringkas"><div class="cincin"><b></b></div><div><small>Hadir</small><strong class="h"></strong></div><div><small>Bolos</small><strong class="bl"></strong></div><label><small>Maksimal jatah bolos</small><input type="number" min="0" max="16" inputmode="numeric" placeholder="Isi" value="${d.maks}"></label></div>
+ <p class="status" role="status"></p><div class="temu">${Array.from({length:16},(_,i)=>`<button type="button" data-n="${i+1}"><span>${i===7?"UTS":i===15?"UAS":"Pertemuan"}</span><b>${i+1}</b><em></em></button>`).join("")}</div><h3>Rekap semua mata kuliah</h3><div class="rekap"><table><thead><tr><th>Mata kuliah</th><th>Hadir</th><th>Bolos</th><th>Sisa jatah</th><th>%</th></tr></thead><tbody></tbody></table></div></div>`;
+ const q=x=>m.querySelector(x),sel=[...m.querySelectorAll(".temu button")];
+ const hitung=()=>{
+  const v=Object.values(d.p),h=v.filter(x=>x==="h").length,b=v.length-h,pr=v.length?Math.round(h/v.length*100):0;
+  sel.forEach(e=>{const x=d.p[e.dataset.n]||"";e.className=x;e.querySelector("em").textContent=x==="h"?"Hadir":x==="b"?"Bolos":"Belum"});
+  q(".cincin").style.setProperty("--pr",pr);q(".cincin b").textContent=v.length?pr+"%":"–";
+  q(".h").textContent=h+"×";q(".bl").textContent=b+"×";
+  const st=q(".status"),sisa=d.maks===""?null:d.maks-b;
+  st.textContent=sisa===null?"Isi jatah bolos sesuai aturan mata kuliah ini.":sisa>0?`Sisa jatah bolos: ${sisa} kali.`:sisa===0?"Jatah bolos sudah habis.":`Melebihi jatah bolos ${-sisa} kali.`;
+  st.classList.toggle("awas",sisa!==null&&sisa<=0);
+  q(".rekap tbody").innerHTML=s.map(x=>{const a=ABSEN[x[0]]||{p:{},maks:""},w=Object.values(a.p),h=w.filter(y=>y==="h").length,b=w.length-h;return `<tr><th scope="row">${x[0]}</th><td>${h}</td><td>${b}</td><td>${a.maks===""?"–":a.maks-b}</td><td>${w.length?Math.round(h/w.length*100)+"%":"–"}</td></tr>`}).join("");
+ };
+ sel.forEach(e=>e.onclick=()=>{const n=e.dataset.n,x=d.p[n];if(!x)d.p[n]="h";else if(x==="h")d.p[n]="b";else delete d.p[n];simpan();hitung()});
+ q("input").oninput=e=>{const v=e.target.value;d.maks=v===""?"":Math.max(0,Math.min(16,Math.floor(v)));simpan();hitung()};
+ m.querySelectorAll(".pilih button").forEach((e,i)=>e.onclick=()=>{absenMk=i;absen(s)});
+ hitung();
+}
 function tampil(){
  const [base,id]=location.hash.split("-m-");
  const [,n,j]=base.match(/^#semester-(\d+)(?:-mk-(\d+))?$/)||[];
@@ -565,8 +634,9 @@ function tampil(){
  if(k)m.innerHTML=`<div class="kursus w${(m4[1]-1)%4}"><a class="back" href="#beranda">Kembali ke daftar mata kuliah</a>
  <div class="sampulk"><div class="mini" aria-hidden="true">${ik(k[0])}</div><div><h2>${k[0]}</h2><p>${k[1]}</p></div></div>${info(k)}
  <div class="paruh">${[["Sebelum UTS",1,7,"uts","Pertemuan 8: UTS"],["Setelah UTS",9,15,"uas","Pertemuan 16: UAS"]].map(([j,x,y,id,n])=>`<section><h3>${j}</h3><div class="modul"><div class="grid">${sap(x,y,k)}</div>${baris(k,id,n)}</div></section>`).join("")}</div></div>`;
+ else if(base==="#absen")absen(s);
  else orbit(s);
- document.getElementById("h").hidden=!!k;
+ document.getElementById("h").hidden=!!k||base==="#absen";
  scrollTo(0,0);
 }
 addEventListener("hashchange",tampil);tampil();
