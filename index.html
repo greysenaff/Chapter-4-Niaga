@@ -538,6 +538,11 @@ header .atas .akun button::before{display:none}
 header .atas .akun span,header .atas .akun small{right:0;top:calc(100% + 10px)}
 header .teks{padding-top:56px}
 @media(max-width:560px){header .atas{margin:0 14px;padding-top:20px;flex-wrap:wrap}.merek{flex-basis:100%;margin-bottom:6px}.atas>a{padding:9px 10px}.atas>a::after{left:10px;right:10px}header .atas .akun{margin-left:auto}header .atas .akun button{padding:8px 18px}}
+.drive{margin-top:28px;display:grid;gap:12px}.laci{margin-top:12px}.laci h3{margin:0 0 10px}.laci>div{display:grid;gap:10px}
+.berkas{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:14px 16px;border-radius:14px;border:1px solid #8886;background:#8881}
+.berkas button{flex:1;min-width:180px;text-align:left;background:none;border:0;padding:0;color:inherit;font:600 1rem/1.4 inherit;font-family:inherit;cursor:pointer;overflow-wrap:anywhere}
+.berkas a{color:inherit;font-size:.85rem}.berkas iframe{width:100%;height:70vh;border:0;border-radius:10px;background:#fff}
+.lain{margin-top:24px;display:grid;gap:10px}
 </style></head><body><header id="h"><nav class="atas" aria-label="Menu"><a href="#absen">Absensi</a><a href="#tugas">Tugas</a><div class="akun"><button type="button" disabled>Masuk</button><span role="status"></span><small>Masuk agar absensi dan tugas tersimpan</small></div></nav><div class="teks"><h1 lang="en">Business Administration<br><span>Course Materials</span></h1><div class="semester"><span lang="en">Fourth Semester</span></div><p lang="en">A collection of fourth-semester lecture and exam materials.</p></div></header><main id="m"></main>
 <script>
 // Isi mata kuliah: [nama, penjelasan, link folder Google Drive]
@@ -545,7 +550,7 @@ const SEM=[[["MPK Bahasa Inggris", "2 SKS", {}], ["MPK Agama", "2 SKS", {}], ["D
 const ikon='<svg viewBox="0 0 32 26" aria-hidden="true"><path d="M2 5a3 3 0 013-3h7l3 4h12a3 3 0 013 3v12a3 3 0 01-3 3H5a3 3 0 01-3-3z"/></svg>';
 const m=document.getElementById("m");
 // Isi per SAP/UTS/UAS: k[2]={"sap-1":{dosen:"link",rangkuman:"link"}, uts:{kisi:"gambaran soal",materi:"link",rangkuman:"link"}}
-const baris=(k,id,nama)=>`<a class="baris" href="${location.hash}-m-${id}"><b>${nama}</b><span>${k[2]&&k[2][id]?"Buka":"Belum diisi"}</span></a>`;
+const baris=(k,id,nama)=>`<a class="baris" href="${location.hash}-m-${id}"><b>${nama}</b><span>Buka</span></a>`;
 const buku=(judul,url,i)=>{const t=url?"a":"div";return `<${t} class="buku b${i}" tabindex="0" ${url?`href="${url}" target="_blank" rel="noopener"`:""}><span class="badan"><i><b>${judul}</b>${url?"Klik lagi untuk membuka folder":"Materi belum diisi"}</i><span class="lbr"></span><span class="lbr"></span><span class="sampul"><em><b>${judul}</b>${url?"Buka folder":"Belum diisi"}</em><u></u></span></span></${t}>`};
 // Kertas dibagi 8 bilah supaya bisa melengkung saat dibalik
 function hidupkanBuku(){document.querySelectorAll(".buku").forEach(b=>{
@@ -802,13 +807,43 @@ function tugas(s){
   h.onclick=()=>{if(tahan())return;if(h.textContent==="×"){h.textContent="Hapus?";return}daftar.splice(i,1);simpan();tugas(s)};
  });
 }
+// Materi dibaca langsung dari folder Google Drive lewat Apps Script
+const DRIVE="https://script.google.com/macros/s/AKfycbw2HRtppEHsh6tjzs_czPFzyZZ_hXFDPxkeTntYYh0upykQSfRVPHdChyno4JVdAeNhmA/exec";
+const ambilDrive=p=>fetch(DRIVE+"?path="+encodeURIComponent(p)).then(r=>{if(!r.ok)throw 0;return r.json()});
+const namaFolder=id=>id==="uts"||id==="uas"?id.toUpperCase():id.startsWith("x-")?decodeURIComponent(id.slice(2)):"Pertemuan "+id.slice(4).padStart(2,"0");
+const buat=(tag,cls,teks)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(teks)e.textContent=teks;return e};
+function barisFile(f){
+ const w=buat("div","berkas"),b=buat("button","",f.nama),a=buat("a","","Buka di Drive"),id=(f.url.match(/\/d\/([\w-]+)/)||[])[1];
+ b.type="button";a.href=f.url;a.target="_blank";a.rel="noopener";
+ b.onclick=()=>{const ada=w.querySelector("iframe");if(ada){ada.remove();return}if(!id){open(f.url,"_blank","noopener");return}const i=buat("iframe");i.src="https://drive.google.com/file/d/"+id+"/preview";i.title=f.nama;i.allowFullscreen=true;w.appendChild(i)};
+ w.append(b,a);return w}
+function muatDrive(el,path,dalam){
+ el.textContent="Memuat materi…";
+ ambilDrive(path).then(d=>{el.textContent="";
+  d.file.sort((a,b)=>a.nama.localeCompare(b.nama,"id",{numeric:true})).forEach(f=>el.appendChild(barisFile(f)));
+  d.folder.forEach(n=>{const s=buat("section","laci"),isi=buat("div");s.append(buat("h3","",n),isi);el.appendChild(s);if(dalam<3)muatDrive(isi,path+"/"+n,dalam+1)});
+  if(!d.file.length&&!d.folder.length)el.textContent="Belum ada file.";
+ }).catch(()=>{el.textContent="Materi gagal dimuat. ";const b=buat("button","ulang","Coba lagi");b.onclick=()=>muatDrive(el,path,dalam);el.appendChild(b)});
+}
+// Folder tambahan di Drive (di luar Pertemuan, UTS, UAS) ikut muncul di halaman mata kuliah
+function folderLain(mk,hash){
+ ambilDrive(mk).then(d=>{if(location.hash!==hash)return;
+  const lain=d.folder.filter(n=>!/^(UTS|UAS|Pertemuan (0[1-79]|1[0-5]))$/.test(n)),tempat=m.querySelector(".kursus");
+  if(!lain.length||!tempat)return;
+  const s=buat("section","lain");s.appendChild(buat("h3","","Folder lainnya"));
+  lain.forEach(n=>{const a=buat("a","baris");a.href=hash+"-m-x-"+encodeURIComponent(n);a.append(buat("b","",n),buat("span","","Buka"));s.appendChild(a)});
+  tempat.appendChild(s);
+ }).catch(()=>{});
+}
 function tampil(){
  const [base,id]=location.hash.split("-m-");
  const [,n,j]=base.match(/^#semester-(\d+)(?:-mk-(\d+))?$/)||[];
  const s=SEM[3],m4=base.match(/^#mk-(\d+)$/),k=m4&&s[m4[1]-1];
- if(k&&id){const u=id==="uts"||id==="uas",d=(k[2]&&k[2][id])||{},nama=u?"Materi "+id.toUpperCase():"Pertemuan "+id.slice(4);
-  m.innerHTML=`<a class="back" href="${base}">Kembali ke mata kuliah</a><h2 style="margin-top:28px">${nama}</h2><p style="margin-left:0">${k[0]}</p>${u?`<h3>Kisi-kisi dan gambaran soal</h3><div class="kisi">${d.kisi||"Belum diisi. Bentuk soal, cakupan bab, dan topik penting akan tampil di sini."}</div>`:""}<div class="rakbuku">${(u?amplop:buku)(u?nama:"Materi Dosen",u?d.materi:d.dosen,1)}${(u?amplop:buku)("Rangkuman",d.rangkuman,2)}</div>`;
-  document.getElementById("h").hidden=true;scrollTo(0,0);hidupkanBuku();return;}
+ if(k&&id){const u=id==="uts"||id==="uas",d=(k[2]&&k[2][id])||{},folder=namaFolder(id);
+  m.innerHTML=`<a class="back" href="${base}">Kembali ke mata kuliah</a><h2 style="margin-top:28px"></h2><p style="margin-left:0">${k[0]}</p>${u?`<h3>Kisi-kisi dan gambaran soal</h3><div class="kisi">${d.kisi||"Belum diisi. Bentuk soal, cakupan bab, dan topik penting akan tampil di sini."}</div>`:""}<div class="drive"></div>`;
+  m.querySelector("h2").textContent=u?"Materi "+folder:folder;
+  muatDrive(m.querySelector(".drive"),k[0]+"/"+folder,1);
+  document.getElementById("h").hidden=true;scrollTo(0,0);return;}
  const sap=(a,z,k)=>Array.from({length:z-a+1},(_,i)=>baris(k,"sap-"+(a+i),"Pertemuan "+(a+i))).join("");
  if(k)m.innerHTML=`<div class="kursus w${(m4[1]-1)%4}"><a class="back" href="#beranda">Kembali ke daftar mata kuliah</a>
  <div class="sampulk"><div class="mini" aria-hidden="true">${ik(k[0])}</div><div><h2>${k[0]}</h2><p>${k[1]}</p></div></div>${info(k)}
@@ -817,6 +852,7 @@ function tampil(){
  else if(base==="#tugas")tugas(s);
  else orbit(s);
  document.getElementById("h").hidden=!!k||base==="#absen"||base==="#tugas";
+ if(k)folderLain(k[0],base);
  scrollTo(0,0);
 }
 addEventListener("hashchange",tampil);tampil();
