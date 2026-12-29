@@ -543,6 +543,19 @@ header .teks{padding-top:56px}
 .berkas button{flex:1;min-width:180px;text-align:left;background:none;border:0;padding:0;color:inherit;font:600 1rem/1.4 inherit;font-family:inherit;cursor:pointer;overflow-wrap:anywhere}
 .berkas a{color:inherit;font-size:.85rem}.berkas iframe{width:100%;height:70vh;border:0;border-radius:10px;background:#fff}
 .lain{margin-top:24px;display:grid;gap:10px}
+.drive,.laci>div{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));align-items:start}
+.drive>.laci{grid-column:1/-1}
+.berkas{display:block;padding:0;overflow:hidden;transition:translate .2s,border-color .2s}
+.berkas:hover{translate:0 -3px;border-color:#6fe0ef99}
+.berkas .pratinjau{position:relative;display:block;flex:none;width:100%;min-width:0;height:128px;padding:0;background:linear-gradient(145deg,#2b3f73,#17223f);overflow:hidden}
+.pratinjau img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.pratinjau em{position:absolute;inset:0;display:grid;place-items:center;font:800 1.3rem inherit;font-style:normal;color:#ffffffb3}
+.pratinjau:has(img)::after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(#0000,#0006)}
+.berkas .ket{padding:12px 14px;display:grid;gap:4px}
+.berkas .ket b{font-size:.9rem;line-height:1.4;overflow-wrap:anywhere}
+.berkas .ket a{font-size:.8rem;opacity:.75}
+.berkas.buka{grid-column:1/-1;translate:none}
+.berkas.buka iframe{border-radius:0;display:block}
 </style></head><body><header id="h"><nav class="atas" aria-label="Menu"><a href="#absen">Absensi</a><a href="#tugas">Tugas</a><div class="akun"><button type="button" disabled>Masuk</button><span role="status"></span><small>Masuk agar absensi dan tugas tersimpan</small></div></nav><div class="teks"><h1 lang="en">Business Administration<br><span>Course Materials</span></h1><div class="semester"><span lang="en">Fourth Semester</span></div><p lang="en">A collection of fourth-semester lecture and exam materials.</p></div></header><main id="m"></main>
 <script>
 // Isi mata kuliah: [nama, penjelasan, link folder Google Drive]
@@ -813,10 +826,15 @@ const ambilDrive=p=>fetch(DRIVE+"?path="+encodeURIComponent(p)).then(r=>{if(!r.o
 const namaFolder=id=>id==="uts"||id==="uas"?id.toUpperCase():id.startsWith("x-")?decodeURIComponent(id.slice(2)):"Pertemuan "+id.slice(4).padStart(2,"0");
 const buat=(tag,cls,teks)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(teks)e.textContent=teks;return e};
 function barisFile(f){
- const w=buat("div","berkas"),b=buat("button","",f.nama),a=buat("a","","Buka di Drive"),id=(f.url.match(/\/d\/([\w-]+)/)||[])[1];
- b.type="button";a.href=f.url;a.target="_blank";a.rel="noopener";
- b.onclick=()=>{const ada=w.querySelector("iframe");if(ada){ada.remove();return}if(!id){open(f.url,"_blank","noopener");return}const i=buat("iframe");i.src="https://drive.google.com/file/d/"+id+"/preview";i.title=f.nama;i.allowFullscreen=true;w.appendChild(i)};
- w.append(b,a);return w}
+ const w=buat("div","berkas"),b=buat("button","pratinjau"),n=buat("div","ket"),a=buat("a","","Buka di Drive");
+ const id=(f.url.match(/\/d\/([\w-]+)/)||f.url.match(/[?&]id=([\w-]+)/)||[])[1];
+ const jenis=(f.nama.includes(".")?f.nama.split(".").pop():"file").slice(0,4).toUpperCase();
+ b.type="button";b.setAttribute("aria-label","Lihat "+f.nama);w.dataset.jenis=jenis;
+ b.appendChild(buat("em","",jenis));
+ if(id){const g=buat("img");g.alt="";g.loading="lazy";g.referrerPolicy="no-referrer";g.onerror=()=>g.remove();g.src="https://drive.google.com/thumbnail?id="+id+"&sz=w480";b.appendChild(g)}
+ a.href=f.url;a.target="_blank";a.rel="noopener";
+ b.onclick=()=>{const ada=w.querySelector("iframe");if(ada){ada.remove();w.classList.remove("buka");return}if(!id){open(f.url,"_blank","noopener");return}const i=buat("iframe");i.src="https://drive.google.com/file/d/"+id+"/preview";i.title=f.nama;i.allowFullscreen=true;w.classList.add("buka");w.appendChild(i)};
+ n.append(buat("b","",f.nama),a);w.append(b,n);return w}
 function muatDrive(el,path,dalam){
  el.textContent="Memuat materi…";
  ambilDrive(path).then(d=>{el.textContent="";
