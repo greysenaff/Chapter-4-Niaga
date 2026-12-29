@@ -554,6 +554,10 @@ header .teks{padding-top:56px}
 .berkas .ket{padding:12px 14px;display:grid;gap:4px}
 .berkas .ket b{font-size:.9rem;line-height:1.4;overflow-wrap:anywhere}
 .berkas .ket a{font-size:.8rem;opacity:.75}
+.rekap tbody tr{cursor:pointer}.rekap tbody tr:hover{background:#ffffff0a}
+.rekap tbody tr.aktif{background:#6fe0ef1f}.rekap tbody tr.aktif th{box-shadow:inset 4px 0 #6fe0ef}
+@media(prefers-reduced-motion:no-preference){@keyframes angkaBaru{from{background:#6fe0ef99;color:#0b1020}}
+#m#m .absen .rekap td.baru{animation:angkaBaru 1.1s ease-out!important}}
 </style></head><body><header id="h"><nav class="atas" aria-label="Menu"><a href="#absen">Absensi</a><a href="#tugas">Tugas</a><div class="akun"><button type="button" disabled>Masuk</button><span role="status"></span><small>Masuk agar absensi dan tugas tersimpan</small></div></nav><div class="teks"><h1 lang="en">Business Administration<br><span>Course Materials</span></h1><div class="semester"><span lang="en">Fourth Semester</span></div><p lang="en">A collection of fourth-semester lecture and exam materials.</p></div></header><main id="m"></main>
 <script>
 // Isi mata kuliah: [nama, penjelasan, link folder Google Drive]
@@ -775,7 +779,15 @@ function absen(s){
   const st=q(".status"),sisa=d.maks===""?null:d.maks-b;
   st.textContent=sisa===null?"Isi batas ketidakhadiran sesuai ketentuan mata kuliah ini.":sisa>0?`Sisa batas ketidakhadiran: ${sisa} kali.`:sisa===0?"Batas ketidakhadiran sudah habis.":`Melebihi batas ketidakhadiran sebanyak ${-sisa} kali.`;
   st.classList.toggle("awas",sisa!==null&&sisa<=0);
+  const lama=[...m.querySelectorAll(".rekap tbody tr")].map(r=>[...r.cells].map(c=>c.textContent));
   q(".rekap tbody").innerHTML=s.map(x=>{const a=ABSEN[x[0]]||{p:{},maks:""},w=Object.values(a.p),h=w.filter(y=>y==="h").length,b=w.length-h;return `<tr><th scope="row">${x[0]}</th><td>${h}</td><td>${b}</td><td>${a.maks===""?"–":a.maks-b}</td><td>${w.length?Math.round(h/w.length*100)+"%":"–"}</td></tr>`}).join("");
+  m.querySelectorAll(".rekap tbody tr").forEach((r,i)=>{
+   r.classList.toggle("aktif",i===absenMk);
+   if(lama[i])[...r.cells].forEach((c,j)=>{if(c.textContent!==lama[i][j])c.classList.add("baru")});
+   r.tabIndex=0;r.title="Tampilkan absensi mata kuliah ini";
+   r.onclick=()=>{absenMk=i;absen(s);m.querySelector(".ringkas").scrollIntoView({block:"center"})};
+   r.onkeydown=ev=>{if(ev.key==="Enter")r.onclick()};
+  });
  };
  sel.forEach(e=>e.onclick=()=>{if(tahan())return;const n=e.dataset.n,x=d.p[n];if(!x)d.p[n]="h";else if(x==="h")d.p[n]="b";else delete d.p[n];simpan();hitung()});
  q("input").disabled=!!tahan();akun();
