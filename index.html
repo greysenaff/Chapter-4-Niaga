@@ -832,7 +832,15 @@ function tugas(s){
 }
 // Materi dibaca langsung dari folder Google Drive lewat Apps Script
 const DRIVE="https://script.google.com/macros/s/AKfycbw2HRtppEHsh6tjzs_czPFzyZZ_hXFDPxkeTntYYh0upykQSfRVPHdChyno4JVdAeNhmA/exec";
-const ambilDrive=p=>fetch(DRIVE+"?path="+encodeURIComponent(p)).then(r=>{if(!r.ok)throw 0;return r.json()});
+// Daftar file disimpan di browser supaya kunjungan berikutnya langsung tampil, lalu dicek ulang
+const janji={};
+const tersimpan=p=>{try{return JSON.parse(localStorage.getItem("drv:"+p))}catch(e){return null}};
+const satuFolder=p=>janji[p]||(janji[p]=fetch(DRIVE+"?path="+encodeURIComponent(p)).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{try{localStorage.setItem("drv:"+p,JSON.stringify(d))}catch(e){}return d}).finally(()=>setTimeout(()=>delete janji[p],20000)));
+// Semua daftar file diambil sekali saat web dibuka; kalau gagal, dimuat per folder
+const simpanDrive=(p,d)=>{try{localStorage.setItem("drv:"+p,JSON.stringify(d))}catch(e){}};
+const indeksDrive=fetch(DRIVE+"?semua=1").then(r=>r.json()).then(d=>{if(!d.indeks)throw 0;Object.keys(d.indeks).forEach(p=>simpanDrive(p,d.indeks[p]));return d.indeks});
+indeksDrive.catch(()=>{});
+const ambilDrive=p=>indeksDrive.then(x=>x[p]||{folder:[],file:[]},()=>satuFolder(p));
 const namaFolder=id=>id==="uts"||id==="uas"?id.toUpperCase():id.startsWith("x-")?decodeURIComponent(id.slice(2)):"Pertemuan "+id.slice(4).padStart(2,"0");
 const buat=(tag,cls,teks)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(teks)e.textContent=teks;return e};
 function barisFile(f){
@@ -846,16 +854,37 @@ function barisFile(f){
  b.href=f.url;b.target="_blank";b.rel="noopener";
  n.append(buat("b","",f.nama),a);w.append(b,n);return w}
 function muatDrive(el,path,dalam){
- el.textContent="Memuat materi…";
- ambilDrive(path).then(d=>{el.textContent="";
+ const lama=tersimpan(path);
+ const tampilkan=d=>{el.textContent="";
   d.file.sort((a,b)=>a.nama.localeCompare(b.nama,"id",{numeric:true})).forEach(f=>el.appendChild(barisFile(f)));
   d.folder.forEach(n=>{const s=buat("section","laci"),isi=buat("div");s.append(buat("h3","",n),isi);el.appendChild(s);if(dalam<3)muatDrive(isi,path+"/"+n,dalam+1)});
   if(!d.file.length&&!d.folder.length)el.textContent="Belum ada file.";
- }).catch(()=>{el.textContent="Materi gagal dimuat. ";const b=buat("button","ulang","Coba lagi");b.onclick=()=>muatDrive(el,path,dalam);el.appendChild(b)});
+ };
+ if(lama)tampilkan(lama);else el.textContent="Memuat materi…";
+ ambilDrive(path).then(d=>{if(JSON.stringify(d)!==JSON.stringify(lama))tampilkan(d)}).catch(()=>{if(lama)return;el.textContent="Materi gagal dimuat. ";const b=buat("button","ulang","Coba lagi");b.onclick=()=>muatDrive(el,path,dalam);el.appendChild(b)});
 }
+// Saat mata kuliah dibuka, semua isinya dimuat di belakang layar (4 sekaligus)
+const antre=[],sudah=new Set();let jalanAntre=0;
+function lanjutAntre(){
+ while(jalanAntre<4&&antre.length){const p=antre.shift();jalanAntre++;
+  ambilDrive(p).then(d=>{
+   d.folder.forEach(n=>masukAntre(p+"/"+n,true));
+   d.file.forEach(f=>{const id=(f.url.match(/\/d\/([\w-]+)/)||[])[1];if(id){const g=new Image();g.referrerPolicy="no-referrer";g.src="https://drive.google.com/thumbnail?id="+id+"&sz=w480"}});
+  }).catch(()=>sudah.delete(p)).finally(()=>{jalanAntre--;lanjutAntre()});
+ }
+}
+function masukAntre(p,depan){if(sudah.has(p)||p.split("/").length>4)return;sudah.add(p);depan?antre.unshift(p):antre.push(p);lanjutAntre()}
+// Begitu pertemuan disorot atau disentuh, isinya sudah mulai dimuat
+["pointerover","touchstart","focusin"].forEach(ev=>document.addEventListener(ev,e=>{
+ const a=e.target.closest&&e.target.closest('a.baris[href*="-m-"]'),j=a&&document.querySelector("#m h2");
+ if(!j)return;
+ const path=j.textContent+"/"+namaFolder(a.getAttribute("href").split("-m-")[1]);
+ ambilDrive(path).then(d=>d.folder.forEach(n=>ambilDrive(path+"/"+n).catch(()=>{}))).catch(()=>{});
+},{passive:true}));
 // Folder tambahan di Drive (di luar Pertemuan, UTS, UAS) ikut muncul di halaman mata kuliah
 function folderLain(mk,hash){
  ambilDrive(mk).then(d=>{if(location.hash!==hash)return;
+  antre.splice(0).forEach(p=>sudah.delete(p));d.folder.forEach(n=>masukAntre(mk+"/"+n));
   const lain=d.folder.filter(n=>!/^(UTS|UAS|Pertemuan (0[1-79]|1[0-5]))$/.test(n)),tempat=m.querySelector(".kursus");
   if(!lain.length||!tempat)return;
   const s=buat("section","lain");s.appendChild(buat("h3","","Folder lainnya"));
