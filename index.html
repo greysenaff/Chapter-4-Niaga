@@ -565,6 +565,19 @@ body{zoom:.84;min-height:119vh}
 input,select,textarea{font-size:19px!important}
 }
 #m a.baris span.ada{font-size:.72rem;color:#6fe0ef;background:#6fe0ef1f;padding:1px 10px;border-radius:99px;margin-left:auto;white-space:nowrap}
+#m .tanda{--a:#ffffff26;--b:#ffffff26;display:inline-block;flex:none;box-sizing:border-box;width:30px!important;min-width:30px;height:5px!important;margin-left:auto;padding:0;border:0;border-radius:9px;font-size:0;background:linear-gradient(var(--a),var(--a)) left/13px 100% no-repeat,linear-gradient(var(--b),var(--b)) right/13px 100% no-repeat!important}
+#m .tanda::before,#m .tanda::after{content:none}
+#m .tanda.rk{--a:#34d399}
+#m .tanda.lengkap{--a:#4f8cff;--b:#4f8cff}
+.legenda{display:flex;flex-wrap:wrap;gap:4px 14px;margin:12px 0 0;font-size:.66rem;opacity:.65}
+.legenda span{display:flex;align-items:center;gap:6px}#m .legenda .tanda{margin:0;width:22px!important;min-width:22px;height:4px!important;background-size:10px 100%!important}
+#m .rakpustaka{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px}
+#m .info a.pustaka{display:block;width:88px;color:inherit;text-decoration:none}
+.sampulbuku{position:relative;display:grid;place-items:center;width:88px;height:122px;border-radius:3px 8px 8px 3px;overflow:hidden;background:linear-gradient(150deg,#2f4a8a,#17224a);font-size:1.6rem;font-weight:700;box-shadow:0 8px 16px #0007;transition:translate .2s}
+.sampulbuku img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sampulbuku::after{content:"";position:absolute;inset:0 auto 0 5px;width:2px;background:#0004}
+a.pustaka:hover .sampulbuku{translate:0 -4px}
+.judulbuku{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:7px;font-size:.7rem;line-height:1.35;opacity:.85}
 </style></head><body><header id="h"><nav class="atas" aria-label="Menu"><a href="#absen">Absensi</a><a href="#tugas">Tugas</a><div class="akun"><button type="button" disabled>Masuk</button><span role="status"></span><small>Masuk agar absensi dan tugas tersimpan</small></div></nav><div class="teks"><h1 lang="en">Business Administration<br><span>Course Materials</span></h1><div class="semester"><span lang="en">Fourth Semester</span></div><p lang="en">A collection of fourth-semester lecture and exam materials.</p></div></header><main id="m"></main>
 <script>
 // Isi mata kuliah: [nama, penjelasan, link folder Google Drive]
@@ -892,7 +905,7 @@ function masukAntre(p,depan){if(sudah.has(p)||p.split("/").length>4)return;sudah
 function folderLain(mk,hash){
  ambilDrive(mk).then(d=>{if(location.hash!==hash)return;
   antre.splice(0).forEach(p=>sudah.delete(p));d.folder.forEach(n=>masukAntre(mk+"/"+n));
-  const lain=d.folder.filter(n=>!/^(UTS|UAS|Pertemuan (0[1-79]|1[0-5]))$/.test(n)),tempat=m.querySelector(".kursus");
+  const lain=d.folder.filter(n=>n!=="Buku Rujukan"&&!/^(UTS|UAS|Pertemuan (0[1-79]|1[0-5]))$/.test(n)),tempat=m.querySelector(".kursus");
   if(!lain.length||!tempat)return;
   const s=buat("section","lain");s.appendChild(buat("h3","","Folder lainnya"));
   lain.forEach(n=>{const a=buat("a","baris");a.href=hash+"-m-x-"+encodeURIComponent(n);a.append(buat("b","",n),buat("span","","Buka"));s.appendChild(a)});
@@ -902,12 +915,34 @@ function folderLain(mk,hash){
 // Tulisan kecil "Materi tersedia" hanya untuk pertemuan/ujian yang sudah ada filenya
 const adaFile=(p,dalam=0)=>ambilDrive(p).then(d=>d.file.length?true:dalam>2?false:Promise.all(d.folder.map(n=>adaFile(p+"/"+n,dalam+1))).then(a=>a.includes(true)));
 function tandaiMateri(mk){
+ const info=m.querySelector(".info");
+ if(info)info.insertAdjacentHTML("afterend",'<div class="legenda"><span><i class="tanda rk"></i>Rangkuman</span><span><i class="tanda lengkap"></i>Rangkuman + materi dosen</span><span><i class="tanda"></i>Belum ada rangkuman</span></div>');
  m.querySelectorAll('a.baris[href*="-m-"]').forEach(a=>{
   const id=a.getAttribute("href").split("-m-")[1],s=a.querySelector("span");
   if(!s||!/^(sap-\d+|uts|uas)$/.test(id))return;
-  s.textContent="";
-  adaFile(mk+"/"+namaFolder(id)).then(ada=>{if(ada){s.textContent="Materi tersedia";s.classList.add("ada")}}).catch(()=>{});
+  s.textContent="";s.className="tanda";s.title="Belum ada rangkuman";
+  const p=mk+"/"+namaFolder(id),cek=n=>adaFile(p+"/"+n).catch(()=>false);
+  Promise.all([cek("Rangkuman"),cek("Materi Dosen")]).then(([r,d])=>{
+   if(!r)return;
+   s.classList.add(d?"lengkap":"rk");s.title=d?"Rangkuman dan materi dosen tersedia":"Rangkuman tersedia";
+  });
  });
+}
+// File di folder "Buku Rujukan" milik mata kuliah tampil di kotak Buku rujukan
+function bukuRujukan(mk){
+ const kotak=[...m.querySelectorAll(".info>div")].find(d=>d.querySelector("small")?.textContent==="Buku rujukan");
+ if(!kotak)return;
+ ambilDrive(mk+"/Buku Rujukan").then(d=>{
+  if(!d.file.length||!kotak.isConnected)return;
+  [...kotak.children].forEach(c=>{if(c.tagName!=="SMALL"&&c.textContent==="Belum diisi")c.remove()});
+  let rak=kotak.querySelector(".rakpustaka");if(rak)rak.remove();rak=buat("div","rakpustaka");kotak.appendChild(rak);
+  d.file.forEach(f=>{
+   const judul=f.nama.replace(/\.(pdf|docx?|pptx?|epub|jpe?g|png|webp)$/i,""),a=buat("a","pustaka"),sampul=buat("span","sampulbuku",judul.charAt(0).toUpperCase()),id=(f.url.match(/\/d\/([\w-]+)/)||[])[1];
+   a.href=f.url;a.target="_blank";a.rel="noopener";a.title=judul;
+   if(id){const g=buat("img");g.alt="";g.referrerPolicy="no-referrer";g.onerror=()=>g.remove();g.src="https://drive.google.com/thumbnail?id="+id+"&sz=w300";sampul.appendChild(g)}
+   a.append(sampul,buat("span","judulbuku",judul));rak.appendChild(a);
+  });
+ }).catch(()=>{});
 }
 function tampil(){
  const [base,id]=location.hash.split("-m-");
@@ -926,7 +961,7 @@ function tampil(){
  else if(base==="#tugas")tugas(s);
  else orbit(s);
  document.getElementById("h").hidden=!!k||base==="#absen"||base==="#tugas";
- if(k){folderLain(k[0],base);tandaiMateri(k[0]);}
+ if(k){folderLain(k[0],base);tandaiMateri(k[0]);bukuRujukan(k[0]);}
  scrollTo(0,0);
 }
 addEventListener("hashchange",tampil);tampil();
