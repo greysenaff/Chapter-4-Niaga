@@ -578,6 +578,8 @@ input,select,textarea{font-size:19px!important}
 .sampulbuku::after{content:"";position:absolute;inset:0 auto 0 5px;width:2px;background:#0004}
 a.pustaka:hover .sampulbuku{translate:0 -4px}
 .judulbuku{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:7px;font-size:.7rem;line-height:1.35;opacity:.85}
+.legenda .gagal{background:none;border:0;padding:0;color:#ffb4a2;font:inherit;text-decoration:underline;cursor:pointer}
+@media(prefers-reduced-motion:no-preference){@keyframes denyut{50%{opacity:.25}}#m#m .tanda.memuat{animation:denyut 1s infinite!important}}
 </style></head><body><header id="h"><nav class="atas" aria-label="Menu"><a href="#absen">Absensi</a><a href="#tugas">Tugas</a><div class="akun"><button type="button" disabled>Masuk</button><span role="status"></span><small>Masuk agar absensi dan tugas tersimpan</small></div></nav><div class="teks"><h1 lang="en">Business Administration<br><span>Course Materials</span></h1><div class="semester"><span lang="en">Fourth Semester</span></div><p lang="en">A collection of fourth-semester lecture and exam materials.</p></div></header><main id="m"></main>
 <script>
 // Isi mata kuliah: [nama, penjelasan, link folder Google Drive]
@@ -855,7 +857,7 @@ const DRIVE="https://script.google.com/macros/s/AKfycbw2HRtppEHsh6tjzs_czPFzyZZ_
 // Daftar file disimpan di browser supaya kunjungan berikutnya langsung tampil, lalu dicek ulang
 const janji={};
 const tersimpan=p=>{try{return JSON.parse(localStorage.getItem("drv:"+p))}catch(e){return null}};
-const satuFolder=p=>janji[p]||(janji[p]=fetch(DRIVE+"?path="+encodeURIComponent(p)).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{try{localStorage.setItem("drv:"+p,JSON.stringify(d))}catch(e){}return d}).finally(()=>setTimeout(()=>delete janji[p],20000)));
+const satuFolder=p=>janji[p]||(janji[p]=fetch(DRIVE+"?path="+encodeURIComponent(p)).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{if(!d||!d.folder)throw 0;try{localStorage.setItem("drv:"+p,JSON.stringify(d))}catch(e){}return d}).finally(()=>setTimeout(()=>delete janji[p],20000)));
 // Semua daftar file diambil sekali saat web dibuka; kalau gagal, dimuat per folder
 const simpanDrive=(p,d)=>{try{localStorage.setItem("drv:"+p,JSON.stringify(d))}catch(e){}};
 const indeksDrive=fetch(DRIVE+"?semua=1").then(r=>r.json()).then(d=>{if(!d.indeks)throw 0;Object.keys(d.indeks).forEach(p=>simpanDrive(p,d.indeks[p]));return d.indeks});
@@ -920,11 +922,17 @@ function tandaiMateri(mk){
  m.querySelectorAll('a.baris[href*="-m-"]').forEach(a=>{
   const id=a.getAttribute("href").split("-m-")[1],s=a.querySelector("span");
   if(!s||!/^(sap-\d+|uts|uas)$/.test(id))return;
-  s.textContent="";s.className="tanda";s.title="Belum ada rangkuman";
-  const p=mk+"/"+namaFolder(id),cek=n=>adaFile(p+"/"+n).catch(()=>false);
-  Promise.all([cek("Rangkuman"),cek("Materi Dosen")]).then(([r,d])=>{
-   if(!r)return;
-   s.classList.add(d?"lengkap":"rk");s.title=d?"Rangkuman dan materi dosen tersedia":"Rangkuman tersedia";
+  s.textContent="";
+  const p=mk+"/"+namaFolder(id);
+  const pasang=(r,d)=>{s.className="tanda"+(r?(d?" lengkap":" rk"):"");s.title=r?(d?"Rangkuman dan materi dosen tersedia":"Rangkuman tersedia"):"Belum ada rangkuman"};
+  // Tampilkan dulu hasil kunjungan terakhir, lalu cek ulang ke Drive
+  const dulu=n=>{const x=tersimpan(p+"/"+n);return x&&(x.file.length>0)};
+  if(tersimpan(p+"/Rangkuman"))pasang(dulu("Rangkuman"),dulu("Materi Dosen"));else{s.className="tanda memuat";s.title="Sedang dicek"}
+  const cek=n=>adaFile(p+"/"+n);
+  Promise.all([cek("Rangkuman"),cek("Materi Dosen")]).then(([r,d])=>pasang(r,d)).catch(()=>{
+   if(s.classList.contains("memuat"))s.className="tanda";
+   const l=m.querySelector(".legenda");
+   if(l&&!l.querySelector(".gagal")){const t=buat("button","gagal","Status dari Drive gagal dimuat. Coba lagi");t.onclick=()=>location.reload();l.appendChild(t)}
   });
  });
 }
