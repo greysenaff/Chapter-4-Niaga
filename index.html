@@ -590,12 +590,12 @@ a.pustaka:hover .sampulbuku{translate:0 -4px}
 #m .absen .pilih button span{font-size:.72rem;font-weight:600;line-height:1.3;color:#fff}
 #m .absen .pilih button[aria-pressed="true"]{border-color:color-mix(in srgb,var(--c) 75%,#fff);background:linear-gradient(135deg,var(--c),#1c2a5c 85%)!important;box-shadow:0 10px 24px color-mix(in srgb,var(--c) 40%,transparent)!important}
 #m .absen .pilih button[aria-pressed="true"] i svg{stroke:#fff}
-#m .absen .pilih button::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:0;background:#fff}
+#m .absen .pilih button::after{content:none}
 @media(prefers-reduced-motion:no-preference){
 #m#m .absen .pilih button{transition:translate .2s,scale .15s,box-shadow .2s,border-color .2s!important}
 #m#m .absen .pilih button:hover{translate:0 -3px;border-color:color-mix(in srgb,var(--c) 75%,#fff)}
 #m#m .absen .pilih button:active{scale:.96}
-#m#m .absen .pilih button[aria-pressed="false"]:hover::after{width:100%;transition:width .45s linear!important}}
+#m#m .absen .pilih button[aria-pressed="false"]:hover{box-shadow:0 8px 20px color-mix(in srgb,var(--c) 35%,transparent)!important}}
 @media(max-width:600px){#m .absen .pilih{grid-template-columns:repeat(2,1fr)}}
 /* Catatan & lampiran tugas */
 #m .isian textarea,#m .isian .taruh{flex:1 1 100%;grid-column:1/-1;width:100%;box-sizing:border-box}
@@ -608,7 +608,14 @@ a.pustaka:hover .sampulbuku{translate:0 -4px}
 #m .ekstra p{flex:1 1 100%;margin:0;max-width:none;white-space:pre-line;font-size:.82rem;line-height:1.5;overflow-wrap:anywhere}
 #m .ekstra textarea{flex:1 1 100%}
 #m .ekstra button,#m .ekstra label{width:auto;font:inherit;font-size:.74rem;padding:4px 12px;border-radius:99px;border:1px solid #ffffff26;background:none;color:inherit;cursor:pointer}
+#m .ekstra .hapusfile{color:#ffb4a2;border-color:#ffb4a266}
 #m .ekstra .lampiran{border-color:#6fe0ef80;color:#6fe0ef}
+/* Halaman awal: muncul halus tanpa gerakan pop */
+@media(prefers-reduced-motion:no-preference){
+@keyframes halus{from{opacity:0}}
+header .teks>*,header .teks h1,header .teks h1 span,header .teks .semester,header .teks p{animation:halus .7s ease-out backwards!important}
+.rakan .bk{animation:halus .6s ease-out backwards!important}
+}
 </style></head><body><header id="h"><nav class="atas" aria-label="Menu"><a href="#absen">Absensi</a><a href="#tugas">Tugas</a><div class="akun"><button type="button" disabled>Masuk</button><span role="status"></span><small>Masuk agar absensi dan tugas tersimpan</small></div></nav><div class="teks"><h1 lang="en">Business Administration<br><span>Course Materials</span></h1><div class="semester"><span lang="en">Fourth Semester</span></div><p lang="en">A collection of fourth-semester lecture and exam materials.</p></div></header><main id="m"></main>
 <script>
 // Isi mata kuliah: [nama, penjelasan, link folder Google Drive]
@@ -912,7 +919,9 @@ function hiasTugas(s,daftar,simpan,tahan){
   const lampirkan=async f=>{if(!f||tahan()||f.size>20e6)return;await berkasTugas("readwrite",o=>o.put(f,t.id));t.lamp=f.name;simpan();tugas(s)};
   if(t.lamp){const b=buat("button","lampiran","Lampiran: "+t.lamp);b.type="button";
    b.onclick=async()=>{const f=await berkasTugas("readonly",o=>o.get(t.id)).catch(()=>null);if(!f){b.textContent="Lampiran ada di perangkat lain";return}const u=URL.createObjectURL(f),a=buat("a");a.href=u;if(/^image\/(png|jpe?g|gif|webp)|pdf/.test(f.type))a.target="_blank";else a.download=t.lamp;a.click();setTimeout(()=>URL.revokeObjectURL(u),60000)};
-   ekstra.appendChild(b)}
+   const g=buat("label","","Ganti file"),p=buat("input");p.type="file";p.hidden=true;p.onchange=()=>lampirkan(p.files[0]);g.appendChild(p);
+   const h=buat("button","hapusfile","Hapus file");h.type="button";h.onclick=async()=>{if(tahan())return;await berkasTugas("readwrite",o=>o.delete(t.id)).catch(()=>{});delete t.lamp;simpan();tugas(s)};
+   ekstra.append(b,g,h)}
   else{const l=buat("label","","+ File"),p=buat("input");p.type="file";p.hidden=true;p.onchange=()=>lampirkan(p.files[0]);l.appendChild(p);ekstra.appendChild(l)}
   li.appendChild(ekstra);area(li,lampirkan);
  });
