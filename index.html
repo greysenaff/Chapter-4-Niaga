@@ -565,10 +565,10 @@ body{zoom:.84;min-height:119vh}
 input,select,textarea{font-size:19px!important}
 }
 #m a.baris span.ada{font-size:.72rem;color:#6fe0ef;background:#6fe0ef1f;padding:1px 10px;border-radius:99px;margin-left:auto;white-space:nowrap}
-#m .tanda{--a:#ffffff26;--b:#ffffff26;display:inline-block;flex:none;box-sizing:border-box;width:30px!important;min-width:30px;height:5px!important;margin-left:auto;padding:0;border:0;border-radius:9px;font-size:0;background:linear-gradient(var(--a),var(--a)) left/13px 100% no-repeat,linear-gradient(var(--b),var(--b)) right/13px 100% no-repeat!important}
-#m .tanda::before,#m .tanda::after{content:none}
-#m .tanda.rk{--a:#34d399}
-#m .tanda.lengkap{--a:#4f8cff;--b:#4f8cff}
+#m :is(a.baris,.legenda) .tanda{--a:#ffffff26;--b:#ffffff26;display:inline-block;flex:none;box-sizing:border-box;width:30px!important;min-width:30px;height:5px!important;margin-left:auto;padding:0;border:0;border-radius:9px;font-size:0;background:linear-gradient(var(--a),var(--a)) left/13px 100% no-repeat,linear-gradient(var(--b),var(--b)) right/13px 100% no-repeat!important}
+#m :is(a.baris,.legenda) .tanda::before,#m :is(a.baris,.legenda) .tanda::after{content:none}
+#m :is(a.baris,.legenda) .tanda.rk{--a:#34d399}
+#m :is(a.baris,.legenda) .tanda.lengkap{--a:#4f8cff;--b:#4f8cff}
 .legenda{display:flex;flex-wrap:wrap;gap:4px 14px;margin:12px 0 0;font-size:.66rem;opacity:.65}
 .legenda span{display:flex;align-items:center;gap:6px}#m .legenda .tanda{margin:0;width:22px!important;min-width:22px;height:4px!important;background-size:10px 100%!important}
 #m .rakpustaka{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px}
@@ -579,7 +579,36 @@ input,select,textarea{font-size:19px!important}
 a.pustaka:hover .sampulbuku{translate:0 -4px}
 .judulbuku{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:7px;font-size:.7rem;line-height:1.35;opacity:.85}
 .legenda .gagal{background:none;border:0;padding:0;color:#ffb4a2;font:inherit;text-decoration:underline;cursor:pointer}
-@media(prefers-reduced-motion:no-preference){@keyframes denyut{50%{opacity:.25}}#m#m .tanda.memuat{animation:denyut 1s infinite!important}}
+@media(prefers-reduced-motion:no-preference){@keyframes denyut{50%{opacity:.25}}#m#m :is(a.baris,.legenda) .tanda.memuat{animation:denyut 1s infinite!important}}
+/* Pemilih mata kuliah di Absensi: gradasi gelap, ringkas */
+#m .absen .pilih{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+#m .absen .pilih button{--c:#2f6fe0;position:relative;display:flex;align-items:center;gap:10px;justify-content:flex-start;width:auto;min-width:0;min-height:60px;margin:0;padding:10px 12px;border:1px solid #ffffff14;border-radius:14px;overflow:hidden;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 34%,#141c38),#131a33 72%)!important;box-shadow:none;color:#fff;text-align:left;cursor:pointer}
+#m .absen .pilih button.w1{--c:#1aa0b8}#m .absen .pilih button.w2{--c:#7a58e0}#m .absen .pilih button.w3{--c:#c06a45}
+#m .absen .pilih button i{position:static;flex:none;display:block;width:20px;height:20px;margin:0;padding:0;border:0;background:none;box-shadow:none;transform:none;opacity:1}
+#m .absen .pilih button i::before,#m .absen .pilih button i::after{content:none}
+#m .absen .pilih button i svg{position:static;width:100%;height:100%;margin:0;fill:none;stroke:color-mix(in srgb,var(--c) 45%,#fff);stroke-width:1.7}
+#m .absen .pilih button span{font-size:.72rem;font-weight:600;line-height:1.3;color:#fff}
+#m .absen .pilih button[aria-pressed="true"]{border-color:color-mix(in srgb,var(--c) 75%,#fff);background:linear-gradient(135deg,var(--c),#1c2a5c 85%)!important;box-shadow:0 10px 24px color-mix(in srgb,var(--c) 40%,transparent)!important}
+#m .absen .pilih button[aria-pressed="true"] i svg{stroke:#fff}
+#m .absen .pilih button::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:0;background:#fff}
+@media(prefers-reduced-motion:no-preference){
+#m#m .absen .pilih button{transition:translate .2s,scale .15s,box-shadow .2s,border-color .2s!important}
+#m#m .absen .pilih button:hover{translate:0 -3px;border-color:color-mix(in srgb,var(--c) 75%,#fff)}
+#m#m .absen .pilih button:active{scale:.96}
+#m#m .absen .pilih button[aria-pressed="false"]:hover::after{width:100%;transition:width .45s linear!important}}
+@media(max-width:600px){#m .absen .pilih{grid-template-columns:repeat(2,1fr)}}
+/* Catatan & lampiran tugas */
+#m .isian textarea,#m .isian .taruh{flex:1 1 100%;grid-column:1/-1;width:100%;box-sizing:border-box}
+#m textarea.catatan{font:inherit;font-size:.85rem;color:inherit;background:#0000003d;border:1px solid #ffffff1f;border-radius:10px;padding:10px 12px;resize:vertical}
+#m .taruh{display:block;padding:14px;border:1.5px dashed #6fe0ef66;border-radius:12px;text-align:center;font-size:.8rem;cursor:pointer;overflow-wrap:anywhere}
+#m .taruh input{position:absolute;opacity:0;width:1px;height:1px}#m .taruh:focus-within{outline:2px solid #6fe0ef}
+#m .seret{outline:2px dashed #6fe0ef;outline-offset:3px}
+#m .tugas li{flex-wrap:wrap}
+#m .ekstra{flex:1 1 100%;grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:6px}
+#m .ekstra p{flex:1 1 100%;margin:0;max-width:none;white-space:pre-line;font-size:.82rem;line-height:1.5;overflow-wrap:anywhere}
+#m .ekstra textarea{flex:1 1 100%}
+#m .ekstra button,#m .ekstra label{width:auto;font:inherit;font-size:.74rem;padding:4px 12px;border-radius:99px;border:1px solid #ffffff26;background:none;color:inherit;cursor:pointer}
+#m .ekstra .lampiran{border-color:#6fe0ef80;color:#6fe0ef}
 </style></head><body><header id="h"><nav class="atas" aria-label="Menu"><a href="#absen">Absensi</a><a href="#tugas">Tugas</a><div class="akun"><button type="button" disabled>Masuk</button><span role="status"></span><small>Masuk agar absensi dan tugas tersimpan</small></div></nav><div class="teks"><h1 lang="en">Business Administration<br><span>Course Materials</span></h1><div class="semester"><span lang="en">Fourth Semester</span></div><p lang="en">A collection of fourth-semester lecture and exam materials.</p></div></header><main id="m"></main>
 <script>
 // Isi mata kuliah: [nama, penjelasan, link folder Google Drive]
@@ -815,6 +844,10 @@ function absen(s){
  q("input").disabled=!!tahan();akun();
  q("input").oninput=e=>{const v=e.target.value;d.maks=v===""?"":Math.max(0,Math.min(16,Math.floor(v)));simpan();hitung()};
  m.querySelectorAll(".pilih button").forEach((e,i)=>e.onclick=()=>{absenMk=i;absen(s)});
+ // Kursor mouse yang berhenti sebentar di kartu sudah memindahkan mata kuliah
+ m.querySelectorAll(".pilih button").forEach((e,i)=>{let t;
+  e.onpointerenter=ev=>{if(ev.pointerType==="mouse"&&i!==absenMk)t=setTimeout(()=>{if(e.isConnected){absenMk=i;absen(s)}},450)};
+  e.onpointerleave=()=>clearTimeout(t);});
  hitung();
 }
 const BULAN=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
@@ -850,6 +883,38 @@ function tugas(s){
   const i=daftar.findIndex(x=>x.id===li.dataset.id),h=li.querySelector(".buang");
   li.querySelector(".tanda").onclick=()=>{if(tahan())return;daftar[i].selesai=!daftar[i].selesai;simpan();tugas(s)};
   h.onclick=()=>{if(tahan())return;if(h.textContent==="×"){h.textContent="Hapus?";return}daftar.splice(i,1);simpan();tugas(s)};
+ });
+ hiasTugas(s,daftar,simpan,tahan);
+}
+// Lampiran disimpan di perangkat ini (IndexedDB); catatan ikut tersimpan bersama tugas
+const berkasTugas=(mode,aksi)=>new Promise((ya,tidak)=>{const o=indexedDB.open("lampiran-tugas",1);o.onupgradeneeded=()=>o.result.createObjectStore("f");o.onerror=tidak;o.onsuccess=()=>{const t=o.result.transaction("f",mode),r=aksi(t.objectStore("f"));t.oncomplete=()=>{o.result.close();ya(r.result)};t.onerror=t.onabort=tidak}});
+function hiasTugas(s,daftar,simpan,tahan){
+ const isian=m.querySelector(".isian"),tambah=isian.querySelector("button"),asli=tambah.onclick;
+ const cat=buat("textarea","catatan");cat.placeholder="Detail tugas (opsional)";cat.rows=2;cat.maxLength=600;cat.setAttribute("aria-label","Detail tugas");
+ const taruh=buat("label","taruh"),inp=buat("input"),teks=buat("span","","Seret foto atau file tugas ke sini, atau klik untuk memilih");inp.type="file";taruh.append(inp,teks);
+ isian.append(cat,taruh);
+ let file=null;
+ const pilih=f=>{if(!f)return;if(f.size>20e6){teks.textContent="File terlalu besar (maksimal 20 MB)";return}file=f;teks.textContent=f.name};
+ inp.onchange=()=>pilih(inp.files[0]);
+ const area=(el,fn)=>{el.ondragover=e=>{e.preventDefault();el.classList.add("seret")};el.ondragleave=()=>el.classList.remove("seret");el.ondrop=e=>{e.preventDefault();el.classList.remove("seret");fn(e.dataTransfer.files[0])}};
+ area(isian,pilih);
+ tambah.onclick=async()=>{const n=daftar.length,c=cat.value.trim(),f=file;asli();if(daftar.length===n)return;
+  const t=daftar[daftar.length-1];if(c)t.catatan=c;
+  if(f){try{await berkasTugas("readwrite",o=>o.put(f,t.id));t.lamp=f.name}catch(e){alert("Lampiran gagal disimpan di perangkat ini.")}}
+  simpan();tugas(s)};
+ m.querySelectorAll(".tugas li").forEach(li=>{
+  const t=daftar.find(x=>x.id===li.dataset.id);if(!t)return;
+  const ekstra=buat("div","ekstra");
+  if(t.catatan)ekstra.appendChild(buat("p","",t.catatan));
+  const ubah=buat("button","",t.catatan?"Ubah detail":"+ Detail");ubah.type="button";
+  ubah.onclick=()=>{if(tahan()||ekstra.querySelector("textarea"))return;const a=buat("textarea","catatan"),ok=buat("button","","Simpan");a.value=t.catatan||"";a.maxLength=600;a.rows=3;ok.type="button";ok.onclick=()=>{t.catatan=a.value.trim();simpan();tugas(s)};ekstra.append(a,ok);a.focus()};
+  ekstra.appendChild(ubah);
+  const lampirkan=async f=>{if(!f||tahan()||f.size>20e6)return;await berkasTugas("readwrite",o=>o.put(f,t.id));t.lamp=f.name;simpan();tugas(s)};
+  if(t.lamp){const b=buat("button","lampiran","Lampiran: "+t.lamp);b.type="button";
+   b.onclick=async()=>{const f=await berkasTugas("readonly",o=>o.get(t.id)).catch(()=>null);if(!f){b.textContent="Lampiran ada di perangkat lain";return}const u=URL.createObjectURL(f),a=buat("a");a.href=u;if(/^image\/(png|jpe?g|gif|webp)|pdf/.test(f.type))a.target="_blank";else a.download=t.lamp;a.click();setTimeout(()=>URL.revokeObjectURL(u),60000)};
+   ekstra.appendChild(b)}
+  else{const l=buat("label","","+ File"),p=buat("input");p.type="file";p.hidden=true;p.onchange=()=>lampirkan(p.files[0]);l.appendChild(p);ekstra.appendChild(l)}
+  li.appendChild(ekstra);area(li,lampirkan);
  });
 }
 // Materi dibaca langsung dari folder Google Drive lewat Apps Script
